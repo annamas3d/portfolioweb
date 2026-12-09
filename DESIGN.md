@@ -1,25 +1,23 @@
 # annamaslenko.com: design
 
-Date: 2026-12-09. Status: approved by Anna on 2026-12-09.
+Date: 2026-12-09. Status: approved by Anna on 2026-12-09. Restyled the same day to Anna's "Quiet Cinema" brief after her first review (see Look); her answers to the open points are recorded where they apply.
 
 ## What and why
 
-Anna Maslenko is a real-time and cinematic lighting artist (Unreal Engine 5, Prague). She wants her own portfolio site at annamaslenko.com that looks like her ArtStation portfolio, so recruiters and studios see her work in one place. She's open to full-time roles and long-term freelance work.
+Anna Maslenko is a real-time and cinematic lighting artist (Unreal Engine 5, Prague). She wants her own portfolio site at annamaslenko.com, so recruiters and studios see her work in one place. She's open to full-time roles and long-term freelance work.
 
-The site should feel like her current page (`Main_Page.png`), but cleaner. The work is dark, foggy and atmospheric. The site's main job is to show it without damaging it.
+After the first review she asked that it not look exactly like ArtStation. It follows her "Quiet Cinema" brief: dark and calm, like a film title card. The work is the star and the interface stays out of the way. The work is dark, foggy and atmospheric, and the site's main job is to show it without damaging it.
 
 **Success:** a recruiter opens the site, sees the grid at once, opens a project, watches the video at full quality, and finds her email in one click. Anna can add a project later without touching website code.
 
 ## Goals
 
-- Home page laid out like `Main_Page.png`:
-  - A dark header with the name "Anna Maslenko" in large bold type and "Real-Time & Cinematic Lighting Artist" under it.
-  - Nav links Home / About / Contact. There's no Resume page (crossed out in the mockup).
-  - A filter bar: ALL / CINEMATICS / LIGHTING / ENVIRONMENT ART. The active item is blue, as in the mockup.
-  - An edge-to-edge thumbnail grid with small gaps.
-- One page per project, set up like ArtStation (details below).
-- About page: name, title and the bio from `Bio.docx`, text only.
-  - It also has Experience (Punctum Images, Precismo, YORD), Skills and Software, as text and tags.
+- Home page: the name "Anna Maslenko" in large Instrument Serif, "Real-Time & Cinematic Lighting Artist" under it, the line "Open to full-time roles and long-term freelance, remote or on site.", category tabs All / Cinematics / Lighting / Environment Art, and a grid of every project, all clickable.
+- Menu: Home / Projects / Resume / Contact (Anna, 2026-12-09).
+- Projects page: every project as a compact row to scroll through: a 16:9 image on the left; title, categories and the start of the description beside it (Anna chose compact rows, 2026-12-09).
+- One page per project (details below).
+- Resume page (was About): summary (the bio from `Bio.docx`), Skills, Software, Experience, text only.
+  - Experience (Punctum Images, Precismo, YORD), Skills and Software as text and tags.
   - These come from the ArtStation screenshots embedded in `Bio.docx`. The screenshots can't be read automatically, so their text is typed into `builder/site.json`. Added 2026-12-09 while planning.
 - Contact page: email (her account Gmail), LinkedIn (linkedin.com/in/anna-maslenko), ArtStation (artstation.com/anna_mas), and the line about being open to full-time and freelance roles.
 - Videos and images compressed for the web with no visible quality loss.
@@ -27,7 +25,7 @@ The site should feel like her current page (`Main_Page.png`), but cleaner. The w
 
 ## Non-goals
 
-- Admin panel or CMS. Blog. Resume page. Contact form. Other languages.
+- Admin panel or CMS. Blog. Contact form. Other languages.
 - Analytics, cookies or a cookie banner. Nothing tracks visitors.
 - 4K video playback. Videos are encoded for screen size, and the quality check below can change this.
 - A before/after drag slider. `03_BeforeAftert.jpg` already has "Original" and "Relit" labels baked in, so it's shown as it is.
@@ -36,7 +34,7 @@ The site should feel like her current page (`Main_Page.png`), but cleaner. The w
 
 - Visible banding or blockiness in fog and dark gradients.
 - Slow loading. The source PNGs are 2–11 MB each and must never be served as-is.
-- A generic template look.
+- A generic template look, or a copy of ArtStation.
 - Any change to Anna's source folders beyond the one-time edits listed under "Changes to source files".
 
 ## Approach
@@ -64,7 +62,7 @@ _WEBSITE/
 
 ### Reading the folders (conventions)
 
-- **Which folders count:** every folder named `NN_Something` next to `_site`. Folders ending in `_NotActive` are skipped, so Future City stays hidden until it's renamed.
+- **Which folders count:** every folder named `NN_Something` next to `_site`. Folders ending in `_NotActive` are skipped, so Future City stays hidden until it's renamed. On 2026-12-09 its Content folder is empty; Anna chose to leave it out until it has media (her brief calls it "Korek: Future Office"; its Info.docx says "Korek: Future City").
 - **Order:** highest number first, which is newest first. That gives: BandBox, Slay Animation, Derelict Corridor, Old West, Dark Ruins, Riverbank, City After Attack.
 - **Text:** `Info.docx` holds `## Title`, `## Description`, `## Software`, plus a new `## Categories` section.
   - Lines starting with `-` become bullet lists, and `1.` becomes numbered lists.
@@ -78,19 +76,24 @@ _WEBSITE/
 
 ### Home grid
 
-- Rows keep each thumbnail's own shape, like the mockup. The squares are 1500×1500 and the Korek tiles are 16:9 at 3840×2160.
-- Each row fills the full width. The last row isn't stretched.
-- On hover: a slight zoom and the project title over a dark gradient.
+- 3 columns on desktop, 2 on tablets, 1 on phones. 16:9 tiles, 8 px gaps, max width 1440 px, 32 px side padding.
+- The project title sits under each tile in small Inter, with its categories in muted text.
+- Thumbnails are cropped to 16:9. Five squares (1500×1500) have the Unreal logo baked in from about 72% down, so their 16:9 window ends at 69% of the height, above the logo (Anna approved the crops 2026-12-09). The Korek thumbnails are already 16:9.
+- Hover only brightens the tile slightly. No zoom, gradient, shadow or animation.
 - The filter switches instantly with no page reload.
-- On phones the grid stacks to two columns, then one.
+
+### Projects page
+
+- Address `/projects/`. A heading, then one row per project, newest first: the 16:9 thumbnail on the left, then the title in Instrument Serif, the categories in muted text and the start of the description. The whole row is one link.
+- On phones the image sits above the text.
 
 ### Project page
 
-- Top: title, then the description (with "My part" first, as she wrote it), then software as small tags.
-- Below: media stacked full width on a dark background.
+- Top: the first video or image, large.
+- Then the title in Instrument Serif and the categories, the short description (the first paragraph of her Description), the technical breakdown (the rest of it, as she wrote it), and the software as tags.
+- Then the remaining videos and images, then links to the previous and next project and back to all work.
 - The first video autoplays muted and loops, with controls so viewers can turn sound on. Other videos play on click.
-- Stills open full size in a viewer (arrow keys, Esc to close).
-- Bottom: links to the previous and next project, and back to all work.
+- Stills open full size in a viewer (arrow keys, Esc to close), without animation.
 
 ### Media processing
 
@@ -116,8 +119,14 @@ _WEBSITE/
 
 ### Look
 
-- Dark background close to the mockup (near-black header, slightly lighter filter bar), white text, and the mockup's blue for the active state.
-- Inter typeface, hosted with the site rather than loaded from Google, so nothing goes out to third parties.
+"Quiet Cinema", from Anna's brief (2026-12-09):
+- Colours: background #0B0C0E, surface #121418, text #ECE9E4, muted text #8A8F98, one accent, muted teal #5E9C98, used only for the active tab, links and keyboard focus.
+- Fonts: Instrument Serif for the name and project titles, Inter for everything else. Both are hosted with the site rather than loaded from Google, so nothing goes out to third parties.
+- Name in Instrument Serif at 56 to 72 px on the home page. Tagline and tabs in Inter 13 to 14 px, uppercase, letter spacing 0.08em, muted. The active tab has a thin accent underline.
+- No engine logos or badges on thumbnails, no gradients, no shadows, no animation. Left aligned, generous spacing, no decorative elements.
+- No em or en dashes in the site's own wording. A title written with a spaced dash is shown with a colon instead (BandBox Studio: Cinematic Product Teaser).
+- The footer shows the email address only.
+- Designed at 1440 px desktop and 390 px mobile.
 - Small "AM" icon for the browser tab.
 - Each page gets a title, description and share image, so links posted on LinkedIn show a preview.
 - Keyboard focus is visible, and motion is reduced for visitors who ask for it.
@@ -146,7 +155,7 @@ _WEBSITE/
 
 ## Left to the builder
 
-Exact spacing, type sizes and hover timing; the encoder settings that come out of the quality check; build script structure; the row height of the justified grid.
+Exact spacing and type sizes within the brief; the encoder settings that come out of the quality check; build script structure.
 
 ## Calls Claude made (Anna, check these)
 
@@ -160,3 +169,11 @@ Exact spacing, type sizes and hover timing; the encoder settings that come out o
 8. About page gets Experience, Skills and Software from the screenshots in `Bio.docx`, as plain text and tags without software logos.
 9. The repo is named `annamas3d.github.io` so links work at the root.
 10. Future City's Info.docx also gets a Categories line (Environment Art, Lighting, Cinematics), so it works as soon as it's renamed to active.
+
+Calls Claude made for the Quiet Cinema restyle (2026-12-09):
+
+11. "BandBox" keeps the capital B from her Info.docx and description; the brief wrote "Bandbox". Only the dash in the title changes to a colon.
+12. On a project page, the first paragraph of the Description is the short description and the rest is the technical breakdown. Videos and images after the first come after the text.
+13. The availability line sits on the home page under the tagline, and stays on the Contact page.
+14. The footer drops the "© year" line and the LinkedIn and ArtStation links (they stay on Contact), so it shows the email only, as the brief says.
+15. Thumbnail and share images use the logo-free 16:9 crop.

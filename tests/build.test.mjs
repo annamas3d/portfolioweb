@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { readFile, access, rename } from 'node:fs/promises';
+import sharp from 'sharp';
 import { build } from '../builder/build.mjs';
 import { makeDocx, infoParagraphs, makePng, makeVideo, tmpDir } from './helpers.mjs';
 
@@ -24,16 +25,21 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   const { root, siteDir, docs } = await fixture();
   const report = await build({ sourceRoot: root, siteDir, log: () => {} });
   assert.equal(report.projects, 2);
-  for (const rel of ['index.html', 'about/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/fonts/inter/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid.mp4', 'media/alpha-one/og.jpg']) {
+  for (const rel of ['index.html', 'projects/index.html', 'resume/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/fonts/inter/index.css', 'assets/fonts/instrument-serif/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid.mp4', 'media/alpha-one/og.jpg']) {
     assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
   }
+  assert.equal(await exists(join(docs, 'about', 'index.html')), false, 'About became Resume');
   assert.equal((await readFile(join(docs, 'CNAME'), 'utf8')).trim(), 'annamaslenko.com');
   const sitemap = await readFile(join(docs, 'sitemap.xml'), 'utf8');
-  assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 6);
   const home = await readFile(join(docs, 'index.html'), 'utf8');
   assert.ok(home.indexOf('Beta Two') < home.indexOf('Alpha One'), 'newest first');
-  const fontCss = await readFile(join(docs, 'assets', 'fonts', 'inter', 'index.css'), 'utf8');
-  for (const m of fontCss.matchAll(/url\(\.\/files\/([^)]+)\)/g)) assert.ok(await exists(join(docs, 'assets', 'fonts', 'inter', 'files', m[1])), `font file ${m[1]}`);
+  const thumb = await sharp(join(docs, 'media', 'alpha-one', 'thumb-400.jpg')).metadata();
+  assert.deepEqual([thumb.width, thumb.height], [400, 225], 'square thumbnails become 16:9');
+  for (const font of ['inter', 'instrument-serif']) {
+    const fontCss = await readFile(join(docs, 'assets', 'fonts', font, 'index.css'), 'utf8');
+    for (const m of fontCss.matchAll(/url\(\.\/files\/([^)]+)\)/g)) assert.ok(await exists(join(docs, 'assets', 'fonts', font, 'files', m[1])), `font file ${font}/${m[1]}`);
+  }
 
   await rename(join(root, '01_Alpha_One'), join(root, '01_Alpha_One_NotActive'));
   const second = await build({ sourceRoot: root, siteDir, log: () => {} });
@@ -42,6 +48,6 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   assert.equal(await exists(join(docs, 'projects', 'alpha-one')), false);
   assert.equal(await exists(join(docs, 'media', 'alpha-one')), false);
   assert.ok(second.pruned.includes('projects/alpha-one/index.html'));
-  assert.equal(((await readFile(join(docs, 'sitemap.xml'), 'utf8')).match(/<loc>/g) || []).length, 4);
+  assert.equal(((await readFile(join(docs, 'sitemap.xml'), 'utf8')).match(/<loc>/g) || []).length, 5);
   assert.doesNotMatch(await readFile(join(docs, 'index.html'), 'utf8'), /Alpha One/);
 });

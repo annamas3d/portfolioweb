@@ -2,7 +2,7 @@
 import { readdir, readFile, access } from 'node:fs/promises';
 import { join } from 'node:path';
 import { readDocxText, parseSections } from './docx.mjs';
-import { slugify, formatBody, plainSummary, tidySoftware } from './text.mjs';
+import { slugify, formatBody, plainSummary, tidySoftware, tidyTitle } from './text.mjs';
 
 const IMAGE = new Set(['.png', '.jpg', '.jpeg', '.webp']);
 const VIDEO = new Set(['.mp4', '.mov', '.webm']);
@@ -63,7 +63,7 @@ async function readProject(sourceRoot, folder, site) {
     number: parseInt(folder, 10),
     folder,
     slug: slugify(folder),
-    title: s.title,
+    title: tidyTitle(s.title),
     descriptionText: description,
     descriptionHtml: formatBody(description, site.people),
     summary: plainSummary(description),

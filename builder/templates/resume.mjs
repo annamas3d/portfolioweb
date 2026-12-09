@@ -1,0 +1,24 @@
+// Resume: summary, skills, software and experience.
+import { escapeHtml as e } from '../lib/text.mjs';
+import { layout } from './layout.mjs';
+
+const tags = (list) => `<ul class="tags">${list.map((s) => `<li>${e(s)}</li>`).join('')}</ul>`;
+
+export function resumePage({ site, bio, ogImage }) {
+  const experience = site.experience.map((x) => `<li>
+<h3>${e(x.role)}</h3>
+<p class="company">${e(x.company)}</p>
+<p class="meta">${e(x.period)} · ${e(x.place)}</p>
+<p>${e(x.text)}</p>
+</li>`).join('\n');
+  const body = `<div class="page resume">
+<h1>Resume</h1>
+<div class="bio">${bio.summaryHtml}</div>
+<section><h2>Skills</h2>${tags(site.skills)}</section>
+<section><h2>Software</h2>${tags(site.software)}</section>
+<section><h2>Experience</h2><ol class="experience">
+${experience}
+</ol></section>
+</div>`;
+  return layout({ site, bio, title: 'Resume', path: '/resume/', ogImage, active: 'resume', body });
+}

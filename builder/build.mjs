@@ -13,7 +13,8 @@ import { prune } from './lib/prune.mjs';
 import { fileBase } from './lib/text.mjs';
 import { homePage } from './templates/home.mjs';
 import { projectPage } from './templates/project.mjs';
-import { aboutPage } from './templates/about.mjs';
+import { projectsPage } from './templates/projects.mjs';
+import { resumePage } from './templates/resume.mjs';
 import { contactPage } from './templates/contact.mjs';
 import { notFoundPage } from './templates/notfound.mjs';
 
@@ -22,6 +23,10 @@ const ASSETS = join(HERE, 'assets');
 const require = createRequire(import.meta.url);
 const WARN_BYTES = 700 * 1024 * 1024;
 const MAX_BYTES = 950 * 1024 * 1024;
+const FONTS = [
+  { pkg: '@fontsource-variable/inter', dir: 'inter' },
+  { pkg: '@fontsource/instrument-serif', dir: 'instrument-serif' },
+];
 
 async function listFiles(dir, prefix = '') {
   const out = [];
@@ -60,7 +65,7 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
   for (const p of projects) {
     log(`${p.title}`);
     const relDir = `media/${p.slug}`;
-    const thumb = await makeImageSet(ctx, { src: p.thumbnail, relDir, base: 'thumb', widths: site.images.thumbWidths, full: false });
+    const thumb = await makeImageSet(ctx, { src: p.thumbnail, relDir, base: 'thumb', widths: site.images.thumbWidths, full: false, wide: true });
     const og = await makeOgImage(ctx, { src: p.thumbnail, relDir });
     const assets = [];
     for (const m of p.media) {
@@ -78,7 +83,8 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
   // Pages.
   const homeOg = built[0]?.og || '/assets/apple-touch-icon.png';
   await put('index.html', homePage({ site, bio, tiles: built, ogImage: homeOg }));
-  await put('about/index.html', aboutPage({ site, bio, ogImage: homeOg }));
+  await put('projects/index.html', projectsPage({ site, bio, tiles: built, ogImage: homeOg }));
+  await put('resume/index.html', resumePage({ site, bio, ogImage: homeOg }));
   await put('contact/index.html', contactPage({ site, bio, ogImage: homeOg }));
   await put('404.html', notFoundPage({ site, bio, ogImage: homeOg }));
   for (let i = 0; i < built.length; i++) {
@@ -89,20 +95,22 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
     }));
   }
 
-  // Static assets, self-hosted font, icons.
+  // Static assets, self-hosted fonts, icons.
   for (const rel of await listFiles(ASSETS)) await copy(join(ASSETS, ...rel.split('/')), `assets/${rel}`);
-  const fontCssPath = require.resolve('@fontsource-variable/inter/index.css');
-  const fontCss = await readFile(fontCssPath, 'utf8');
-  await put('assets/fonts/inter/index.css', fontCss);
-  for (const m of new Set([...fontCss.matchAll(/url\(\.\/files\/([^)]+)\)/g)].map((x) => x[1]))) {
-    await copy(join(dirname(fontCssPath), 'files', m), `assets/fonts/inter/files/${m}`);
+  for (const font of FONTS) {
+    const fontCssPath = require.resolve(`${font.pkg}/index.css`);
+    const fontCss = await readFile(fontCssPath, 'utf8');
+    await put(`assets/fonts/${font.dir}/index.css`, fontCss);
+    for (const m of new Set([...fontCss.matchAll(/url\(\.\/files\/([^)]+)\)/g)].map((x) => x[1]))) {
+      await copy(join(dirname(fontCssPath), 'files', m), `assets/fonts/${font.dir}/files/${m}`);
+    }
   }
   const svg = await readFile(join(ASSETS, 'favicon.svg'));
   await put('assets/favicon-32.png', await sharp(svg, { density: 300 }).resize(32, 32).png().toBuffer());
   await put('assets/apple-touch-icon.png', await sharp(svg, { density: 600 }).resize(180, 180).png().toBuffer());
 
   // Publishing files.
-  const urls = ['/', '/about/', '/contact/', ...built.map((b) => `/projects/${b.project.slug}/`)];
+  const urls = ['/', '/projects/', '/resume/', '/contact/', ...built.map((b) => `/projects/${b.project.slug}/`)];
   await put('CNAME', `${site.domain}\n`);
   await put('.nojekyll', '');
   await put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);

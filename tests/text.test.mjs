@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { slugify, fileBase, escapeHtml, formatBody, plainSummary, tidySoftware } from '../builder/lib/text.mjs';
+import { slugify, fileBase, escapeHtml, formatBody, plainSummary, tidySoftware, tidyTitle } from '../builder/lib/text.mjs';
 
 const people = { 'Karim Yasser': 'https://www.artstation.com/karimyasser1' };
 
@@ -81,4 +81,17 @@ test('plainSummary strips markers and cuts at a word', () => {
 test('tidySoftware capitalises lowercase words only', () => {
   assert.deepEqual(tidySoftware('Unreal Engine, Adobe Premiere, 3ds Max, Substance painter'), ['Unreal Engine', 'Adobe Premiere', '3ds Max', 'Substance Painter']);
   assert.deepEqual(tidySoftware(''), []);
+});
+
+test('tidyTitle swaps a spaced en or em dash for a colon', () => {
+  assert.equal(tidyTitle('BandBox Studio – Cinematic Product Teaser'), 'BandBox Studio: Cinematic Product Teaser');
+  assert.equal(tidyTitle('Alpha — Beta'), 'Alpha: Beta');
+  assert.equal(tidyTitle('Relight: Old West'), 'Relight: Old West');
+  assert.equal(tidyTitle('Real-Time'), 'Real-Time');
+});
+
+test('plainSummary never ends on a dangling hyphen before the ellipsis', () => {
+  const s = plainSummary('Alpha beta - gamma delta epsilon', 15);
+  assert.doesNotMatch(s, /[-\u2013\u2014]\s*…$/);
+  assert.match(s, /…$/);
 });

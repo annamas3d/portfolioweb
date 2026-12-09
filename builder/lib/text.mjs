@@ -85,7 +85,7 @@ export function plainSummary(text, max = 160) {
   let cut = s.slice(0, max - 1);
   const space = cut.lastIndexOf(' ');
   if (space > 0) cut = cut.slice(0, space);
-  return `${cut.replace(/[\s,;:.]+$/, '')}…`;
+  return `${cut.replace(/[\s,;:.\-–—]+$/, '')}…`;
 }
 
 /** "Unreal Engine, Substance painter" -> ["Unreal Engine", "Substance Painter"] */
@@ -94,4 +94,9 @@ export function tidySoftware(text) {
     .split(',')
     .map((s) => s.trim().replace(/\s+/g, ' ').replace(/\b([a-z])/g, (m) => m.toUpperCase()))
     .filter(Boolean);
+}
+
+/** The site uses no long dashes: "A – B" in a title becomes "A: B". */
+export function tidyTitle(s) {
+  return String(s).replace(/\s+[\u2013\u2014]\s+/g, ': ');
 }

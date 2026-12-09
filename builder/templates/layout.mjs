@@ -3,7 +3,8 @@ import { escapeHtml as e } from '../lib/text.mjs';
 
 const NAV = [
   { key: 'home', href: '/', label: 'Home' },
-  { key: 'about', href: '/about/', label: 'About' },
+  { key: 'projects', href: '/projects/', label: 'Projects' },
+  { key: 'resume', href: '/resume/', label: 'Resume' },
   { key: 'contact', href: '/contact/', label: 'Contact' },
 ];
 
@@ -14,14 +15,6 @@ export function picture(set, { alt, sizes, loading = 'lazy', fetchpriority } = {
   const prio = fetchpriority ? ` fetchpriority="${fetchpriority}"` : '';
   return `<picture><source type="image/avif" srcset="${srcset(set.avif)}" sizes="${sizes}">`
     + `<img src="${fallback.url}" srcset="${srcset(set.jpg)}" sizes="${sizes}" width="${set.width}" height="${set.height}" alt="${e(alt)}" loading="${loading}" decoding="async"${prio}></picture>`;
-}
-
-export function contactLinks(site) {
-  return [
-    `<a href="${encodeEntities(`mailto:${site.email}`)}">Email</a>`,
-    `<a href="${e(site.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>`,
-    `<a href="${e(site.links.artstation)}" target="_blank" rel="noopener">ArtStation</a>`,
-  ];
 }
 
 /** Every character as a numeric entity: browsers read it, simple scrapers don't. */
@@ -50,11 +43,12 @@ export function layout({ site, bio, title, description, path, ogImage, active, b
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0d0d10">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/inter/index.css">
+<link rel="stylesheet" href="/assets/fonts/instrument-serif/index.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 ${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 </head>
@@ -71,8 +65,7 @@ ${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 ${body}
 </main>
 <footer class="site-footer">
-<p>© ${new Date().getFullYear()} ${e(bio.name)}</p>
-<nav class="footer-links" aria-label="Contact">${contactLinks(site).join('')}</nav>
+<a href="${encodeEntities(`mailto:${site.email}`)}">${encodeEntities(site.email)}</a>
 </footer>
 </body>
 </html>
