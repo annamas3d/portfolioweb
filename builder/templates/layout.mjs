@@ -66,7 +66,12 @@ ${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 ${body}
 </main>
 <footer class="site-footer">
-<a href="${encodeEntities(`mailto:${site.email}`)}">${encodeEntities(site.email)}</a>
+<p class="copyright">© ${new Date().getFullYear()} ${e(bio.name)}</p>
+<ul class="footer-links">
+<li><a href="${encodeEntities(`mailto:${site.email}`)}">${encodeEntities(site.email)}</a></li>
+<li><a href="${e(site.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>
+<li><a href="${e(site.links.artstation)}" target="_blank" rel="noopener">ArtStation</a></li>
+</ul>
 </footer>
 </body>
 </html>

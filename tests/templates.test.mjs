@@ -108,7 +108,7 @@ test('project: the newest project has no previous link, but has next and all wor
   assert.match(html, /href="\/projects\/"[^>]*>All work</);
 });
 
-test('layout: menu, titles, canonical, both fonts self-hosted, footer with the email only', () => {
+test('layout: menu, titles, canonical, fonts self-hosted, footer with copyright, email and profiles', () => {
   const resume = resumePage({ site, bio, ogImage: og });
   assert.match(resume, /<title>Resume \| Anna Maslenko<\/title>/);
   assert.match(resume, /<link rel="canonical" href="https:\/\/annamaslenko\.com\/resume\/">/);
@@ -130,7 +130,9 @@ test('layout: menu, titles, canonical, both fonts self-hosted, footer with the e
     assert.match(p, /<html lang="en">/);
     const footer = p.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
     assert.ok(decode(footer).includes(`href="mailto:${site.email}">${site.email}</a>`), 'footer shows the email');
-    assert.doesNotMatch(footer, /©|LinkedIn|ArtStation/);
+    assert.match(footer, new RegExp(`<p class="copyright">© ${new Date().getFullYear()} Anna Maslenko</p>`), 'copyright line with this year');
+    assert.ok(footer.includes(`<a href="${site.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`), 'LinkedIn link');
+    assert.ok(footer.includes(`<a href="${site.links.artstation}" target="_blank" rel="noopener">ArtStation</a>`), 'ArtStation link');
     assert.equal(footer.includes(site.email), false, 'email is entity-encoded');
     assert.doesNotMatch(p, /[–—]/, 'no en or em dashes in the site wording');
   }

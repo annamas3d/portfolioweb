@@ -79,7 +79,7 @@ p { text-wrap: pretty; }
 }
 
 /* Metadata in IBM Plex Mono, set like render info: categories, software, dates, captions. */
-.cats, .tile-cats, .software, .tags, .experience .meta, .media-item figcaption, .contact-list span, .lb-count {
+.cats, .tile-cats, .software, .tags, .experience .meta, .media-item figcaption, .contact-list span, .lb-count, .copyright {
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 400;
@@ -210,8 +210,13 @@ p { text-wrap: pretty; }
 .contact-list a:hover, .notfound a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .notfound a { color: var(--accent); }
 
-/* Footer: the email only */
-.site-footer { padding-top: 96px; padding-bottom: 48px; }
+/* Footer: copyright on the left, contact links on the right. */
+.site-footer {
+  padding-top: 96px; padding-bottom: 48px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px;
+}
+.copyright { margin: 0; }
+.footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .site-footer a { font-size: 14px; color: var(--muted); }
 .site-footer a:hover { color: var(--accent); }
 
@@ -266,6 +271,9 @@ p { text-wrap: pretty; }
   .project-nav .prev, .project-nav .next { font-size: 17px; }
   .project-nav .all { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
   .contact-list li { grid-template-columns: 1fr; gap: 4px; }
+  .site-footer { flex-direction: column-reverse; align-items: flex-start; gap: 16px; padding-top: 72px; }
+  .footer-links { gap: 8px 24px; }
+  .footer-links li:first-child { flex-basis: 100%; }
   .lb-prev, .lb-next { top: auto; bottom: 8px; translate: none; }
   .lb-count { bottom: 20px; }
 }

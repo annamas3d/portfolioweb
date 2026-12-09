@@ -126,7 +126,7 @@ The layout is "Quiet Cinema" from Anna's first brief (2026-12-09). Type and colo
 - Name in Archivo Bold, expanded, up to 60 px on the home page and 22 px on the other pages. Tagline and tabs in Inter 13 to 14 px, uppercase, letter spacing 0.08em, warm grey. The active tab has a thin amber underline; hover turns links and titles amber, and thumbnails brighten.
 - No engine logos or badges on thumbnails, no gradients, no shadows, no animation. Left aligned, generous spacing, no decorative elements.
 - No em or en dashes in the site's own wording. A title written with a spaced dash is shown with a colon instead (BandBox Studio: Cinematic Product Teaser).
-- The footer shows the email address only.
+- The footer shows "© year Anna Maslenko" on the left (the year comes from the build) and the email, LinkedIn and ArtStation on the right; on phones the links come first. Anna asked for the usual copyright line on 2026-12-09, replacing the email-only footer of the Quiet Cinema brief.
 - Designed at 1440 px desktop and 390 px mobile.
 - Small "AM" icon for the browser tab.
 - Each page gets a title, description and share image, so links posted on LinkedIn show a preview.
@@ -185,3 +185,5 @@ Calls Claude made for the sodium light type and palette (2026-12-09):
 17. IBM Plex Mono is used for metadata only, in normal case. The menu, tabs, tagline and section labels stay in small uppercase Inter, so the mono reads as render info rather than decoration.
 18. Software and skills become one mono line separated by "·" instead of grey pills, following her "UE5 · Blender · DaVinci" example. On the Resume they are off-white, because there they are the content; on project pages they stay grey as metadata. No years are shown, since the Info.docx files have none.
 19. Name sizes: up to 60 px on the home page (expanded Bold is much wider than the old serif), 22 px on other pages; 34 px on a 360 px phone so it never wraps.
+
+20. Footer: besides the copyright line Anna asked for, LinkedIn and ArtStation return next to the email, as most portfolio footers have them (this reverses call 14). The copyright line is set in IBM Plex Mono like other metadata.
