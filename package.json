@@ -1,0 +1,18 @@
+{
+  "name": "annamaslenko-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Builds annamaslenko.com from the numbered project folders next to this one.",
+  "type": "module",
+  "scripts": {
+    "build": "node builder/build.mjs",
+    "preview": "node builder/preview.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "ffmpeg-static": "^5.3.0",
+    "jszip": "^3.10.2",
+    "sharp": "^0.35.6"
+  }
+}
