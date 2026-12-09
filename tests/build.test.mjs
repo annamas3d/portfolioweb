@@ -34,11 +34,18 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   assert.equal((sitemap.match(/<loc>/g) || []).length, 6);
   const home = await readFile(join(docs, 'index.html'), 'utf8');
   assert.ok(home.indexOf('Beta Two') < home.indexOf('Alpha One'), 'newest first');
+  assert.match(home, /data-src="\/media\/beta-two\/home-1080\.mp4" data-src-small="\/media\/beta-two\/home-720\.mp4"/, 'the home page plays a short clip of each video project');
+  assert.match(home, /data-href="\/projects\/alpha-one\/"[^>]*><picture>/, 'and the thumbnail of a project without video');
+  for (const rel of ['media/beta-two/home-1080.mp4', 'media/beta-two/home-720.mp4', 'media/beta-two/home-poster.jpg', 'assets/js/stage.js']) {
+    assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
+  }
+  assert.match(await readFile(join(docs, 'projects', 'index.html'), 'utf8'), /<a class="tile" href="\/projects\/beta-two\/"/, 'the grid is on Projects');
+  assert.match(await readFile(join(docs, 'assets', 'fonts', 'ibm-plex-mono-700', 'index.css'), 'utf8'), /font-weight: 700/, 'bold mono ships');
   assert.match(await readFile(join(docs, 'resume', 'index.html'), 'utf8'), /<li class="logo" title="Unreal Engine"><svg /, 'software logos come from builder/logos');
   const thumb = await sharp(join(docs, 'media', 'alpha-one', 'thumb-400.jpg')).metadata();
   assert.deepEqual([thumb.width, thumb.height], [400, 225], 'square thumbnails become 16:9');
   assert.match(await readFile(join(docs, 'assets', 'fonts', 'archivo', 'index.css'), 'utf8'), /font-stretch: 62% 125%/, 'Archivo ships its wide range');
-  for (const font of ['inter', 'archivo', 'ibm-plex-mono']) {
+  for (const font of ['inter', 'archivo', 'ibm-plex-mono', 'ibm-plex-mono-700']) {
     const fontCss = await readFile(join(docs, 'assets', 'fonts', font, 'index.css'), 'utf8');
     for (const m of fontCss.matchAll(/url\(\.\/files\/([^)]+)\)/g)) assert.ok(await exists(join(docs, 'assets', 'fonts', font, 'files', m[1])), `font file ${font}/${m[1]}`);
   }

@@ -8,13 +8,13 @@ Anna Maslenko is a real-time and cinematic lighting artist (Unreal Engine 5, Pra
 
 After the first review she asked that it not look exactly like ArtStation. It follows her "Quiet Cinema" brief: dark and calm, like a film title card. The work is the star and the interface stays out of the way. The work is dark, foggy and atmospheric, and the site's main job is to show it without damaging it.
 
-**Success:** a recruiter opens the site, sees the grid at once, opens a project, watches the video at full quality, and finds her email in one click. Anna can add a project later without touching website code.
+**Success:** a recruiter opens the site, sees her work moving at once, opens a project, watches the video at full quality, and finds her email in one click. Anna can add a project later without touching website code.
 
 ## Goals
 
-- Home page: the name "Anna Maslenko" in large, wide Archivo, "Real-Time & Cinematic Lighting Artist" under it, category tabs All / Cinematics / Lighting / Environment Art, and a grid of every project, all clickable.
+- Home page: one screen, one project at a time. A short part of each project's video fills the screen under the header and fades into the next project's (Anna, 2026-12-09, from mockup v2).
 - Menu: Home / Projects / Resume / Contact (Anna, 2026-12-09).
-- Projects page: every project as a compact row to scroll through: a 16:9 image on the left; title, categories and the start of the description beside it (Anna chose compact rows, 2026-12-09).
+- Projects page: the grid of every project with hashtag filters in rounded pills, bold: All / #Cinematics / #Lighting / #EnvironmentArt (Anna, 2026-12-09; it replaced the compact rows and the grid that used to be on the home page).
 - One page per project (details below).
 - Resume page (was About): summary (the bio from `Bio.docx`), Skills, Software, Experience, text only.
   - Experience (Punctum Images, Precismo, YORD), Skills and Software as text and tags.
@@ -74,18 +74,24 @@ _WEBSITE/
   - Captions come from file names: "Breakdown" from `BreakDown`/`BreakdownVid`, and "Before / After" from `BeforeAfter`. Final videos and stills get no caption.
 - **Web address:** taken from the folder name, e.g. `annamaslenko.com/projects/relight-old-west/`.
 
-### Home grid
+### Home page
+
+- One screen: the header, then the current project's clip filling the screen edge to edge, then its title in wide Archivo with the categories in IBM Plex Mono under it. Nothing is laid over the render: no scrim, gradient or panel.
+- Each clip plays 8 seconds (a still 6), then fades over 0.9 s into the next project's. Newest project first; after the last it starts again.
+- Numbered buttons 01 to 07 at the right jump to a project; the current number fills a thin amber line while its clip plays. A Pause button stops it. Below the screen, "All projects →" goes to the Projects page.
+- The clips are made by the build: a 9 second part of one video per project, silent, cut to 16:9, in 1080p and 720p (phones get the 720p one), with the first frame as the poster. Which video and which part is set in builder/site.json under "reel"; a project with no setting plays the start of its first finished video, and a project with no video (Dark Ruins) shows its thumbnail.
+- Slay has black bars baked into its video around a 2.39:1 picture; the page zooms that clip just enough to hide them.
+- On phones and portrait tablets the clip shows its whole 16:9 frame with the title, numbers and Pause under it.
+- Visitors who ask their system for reduced motion get the still first frames and nothing plays until they press Play. A hidden browser tab stops the clip.
+
+### Projects page grid
 
 - 3 columns on desktop, 2 on tablets, 1 on phones. 16:9 tiles, 8 px gaps, max width 1440 px, 32 px side padding.
 - The project title sits under each tile in small, wide Archivo, with its categories in IBM Plex Mono, muted, separated by "·".
 - Thumbnails are cropped to 16:9. Five squares (1500×1500) have the Unreal logo baked in from about 72% down, so their 16:9 window ends at 69% of the height, above the logo (Anna approved the crops 2026-12-09). The Korek thumbnails are already 16:9.
 - Hover only brightens the tile slightly. No zoom, gradient, shadow or animation.
-- The filter switches instantly with no page reload.
-
-### Projects page
-
-- Address `/projects/`. A heading, then one row per project, newest first: the 16:9 thumbnail on the left, then the title in wide Archivo, the categories in IBM Plex Mono and the start of the description. The whole row is one link.
-- On phones the image sits above the text.
+- Address `/projects/`. The heading "Projects", the filters, then the grid, newest first.
+- Filters are hashtags in rounded pills, IBM Plex Mono Bold, grey outline; the chosen one has an amber outline and hover turns them amber. They switch instantly with no page reload, and the choice is in the address (`/projects/#lighting`), so it can be shared.
 
 ### Project page
 
@@ -123,7 +129,7 @@ The layout is "Quiet Cinema" from Anna's first brief (2026-12-09). Type and colo
 - Colours: background #0F0F10 (near-black, slightly warm), cards and placeholders #1A1A1C (dark charcoal), main text #ECE8E1 (warm off-white), secondary text #8A867F (warm grey), and one accent, sodium streetlight amber #E8A23B.
 - Her three rules: the accent only on things you can click (links, hover, the active tab underline, keyboard focus); no coloured panels or gradients next to the renders; the grey only for small labels, the off-white for body text. Contrast: off-white 15.7:1, grey 5.3:1, amber 8.8:1 on the background.
 - Fonts: Archivo, expanded (wide), SemiBold to Bold, for the name, page headings and project titles. Inter Regular for descriptions and the bio, and in small uppercase for the interface labels (tagline, menu, tabs, section labels). IBM Plex Mono for metadata, set like render info: categories, software, dates, captions, the image counter. All three are hosted with the site rather than loaded from Google, so nothing goes out to third parties.
-- Name in Archivo Bold, expanded, up to 60 px on the home page and 22 px on the other pages. Tagline and tabs in Inter 13 to 14 px, uppercase, letter spacing 0.08em, warm grey. The active tab has a thin amber underline; hover turns links and titles amber, and thumbnails brighten.
+- Name in Archivo Bold, expanded, 22 px on every page (see 23). Tagline and menu in Inter 13 px, uppercase, letter spacing 0.08em, warm grey. The chosen filter pill has an amber outline; hover turns links and titles amber, and thumbnails brighten.
 - No engine logos or badges on thumbnails, no gradients, no shadows, no animation. Left aligned, generous spacing, no decorative elements.
 - No em or en dashes in the site's own wording. A title written with a spaced dash is shown with a colon instead (BandBox Studio: Cinematic Product Teaser).
 - The footer shows "© year Anna Maslenko" on the left (the year comes from the build) and the email, LinkedIn and ArtStation on the right; on phones the links come first. Anna asked for the usual copyright line on 2026-12-09, replacing the email-only footer of the Quiet Cinema brief.
@@ -189,3 +195,4 @@ Calls Claude made for the sodium light type and palette (2026-12-09):
 20. Footer: besides the copyright line Anna asked for, LinkedIn and ArtStation return next to the email, as most portfolio footers have them (this reverses call 14). The copyright line is set in IBM Plex Mono like other metadata.
 21. Resume: each job lists its kinds of work as tags under the company and dates (Anna's list, 2026-12-09), kept in builder/site.json. They are small tags in IBM Plex Mono, amber on a faint amber fill at Anna's request; filled with no outline, so they do not look like the outlined filter buttons. Her wording kept, with spelling and capitals evened out: "VR/AR Experiences for Businesses", "360 Videos".
 22. Resume software shows as logos in the text colour, the name on hover and for screen readers (Anna, 2026-12-09). The SVGs live in builder/logos/, named after the program; a program without a file shows its name. Four come from Simple Icons (CC0): Unreal Engine, Blender, Unity, DaVinci Resolve. The other ten are the makers’ own icons from adobe.com, autodesk.com (3ds Max, Maya, MotionBuilder, so the three Autodesk tiles match), maxon.net and marvelousdesigner.com, redrawn in one colour with the letters cut out (Anna OK’d the download, 2026-12-09). The Autodesk tiles keep their fold as two greys. All 14 fit one row at desktop width (gap 26px).
+23. Home and Projects swapped roles (Anna, 2026-12-09, after the mockup at /mockup/): the home page plays one project at a time, full screen; the grid moved to Projects with bold hashtag pill filters. The big name header went with the old home page; every page now has the same header. The mockup's clip choices carried over, BandBox from 44.6 s (its wide stage shot survives the 16:9 cut).

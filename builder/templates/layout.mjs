@@ -50,6 +50,7 @@ export function layout({ site, bio, title, description, path, ogImage, active, b
 <link rel="stylesheet" href="/assets/fonts/inter/index.css">
 <link rel="stylesheet" href="/assets/fonts/archivo/index.css">
 <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono/index.css">
+<link rel="stylesheet" href="/assets/fonts/ibm-plex-mono-700/index.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 ${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 </head>

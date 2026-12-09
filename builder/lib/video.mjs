@@ -38,6 +38,48 @@ export function runFfmpeg(args) {
   });
 }
 
+// A home page clip: just the chosen part, silent, light enough to load while the previous one plays.
+// Never taller than 16:9 (the home page frame is always at least that wide), then capped in height.
+export function clipArgs(src, out, { start, seconds, height, crf, preset }) {
+  return [
+    '-y', '-hide_banner', '-ss', String(start), '-i', src, '-t', String(seconds),
+    '-map', '0:v:0', '-an',
+    '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+    '-vf', `crop=iw:'min(ih,trunc(iw*9/16/2)*2)',scale=-2:'min(${height},ih)':flags=lanczos,crop=iw:trunc(ih/2)*2:0:0`,
+    '-x264-params', 'aq-mode=3',
+    '-movflags', '+faststart',
+    out,
+  ];
+}
+
+export async function encodeClip(ctx, { src, relDir, start, seconds }) {
+  const r = ctx.site.reel;
+  const key = await sourceKey(src, { clip: { start, seconds, heights: r.heights, crf: r.crf, preset: r.preset } });
+  const files = r.heights.map((height) => ({ height, rel: `${relDir}/home-${height}.mp4` }));
+  const posterRel = `${relDir}/home-poster.jpg`;
+  const poster = ctx.abs(posterRel);
+
+  if (files.some((f) => !ctx.isFresh(f.rel, key)) || !ctx.isFresh(posterRel, key)) {
+    for (const f of files) {
+      const out = ctx.abs(f.rel);
+      await mkdir(dirname(out), { recursive: true });
+      const tmp = `${out}.part.mp4`;
+      await runFfmpeg(clipArgs(src, tmp, { start, seconds, height: f.height, crf: r.crf, preset: r.preset }));
+      await rename(tmp, out);
+    }
+    ctx.stats.encoded += 1;
+    // The poster is the clip's first frame, so nothing jumps when it starts playing.
+    const frame = `${poster}.png`;
+    await runFfmpeg(['-y', '-hide_banner', '-i', ctx.abs(files[0].rel), '-frames:v', '1', frame]);
+    await sharp(frame).jpeg({ quality: 82, mozjpeg: true }).toFile(poster);
+    await rm(frame);
+  }
+  for (const f of files) ctx.record(f.rel, key);
+  ctx.record(posterRel, key);
+  const { width, height } = await sharp(poster).metadata();
+  return { sources: files.map((f) => ({ height: f.height, url: `/${f.rel}` })), poster: `/${posterRel}`, width, height };
+}
+
 export async function encodeVideo(ctx, { src, relDir, base }) {
   const v = ctx.site.video;
   const rel = `${relDir}/${base}.mp4`;

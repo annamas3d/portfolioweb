@@ -17,13 +17,14 @@ Inside it:
 
 - **Info.docx** with these sections, each heading on its own line:
   - `##Title` the project name, for example `Relight: Night Market`.
-  - `##Description` the text for the project page. The first paragraph is the short description shown big at the top and on the Projects page; the rest is the technical breakdown. Lines starting with `-` become a bullet list and lines starting with `1.` become a numbered list. `My part:` is shown in bold. Word links stay links.
+  - `##Description` the text for the project page. The first paragraph is the short description shown big at the top; the rest is the technical breakdown. Lines starting with `-` become a bullet list and lines starting with `1.` become a numbered list. `My part:` is shown in bold. Word links stay links.
   - `##Software` comma separated, for example `Unreal Engine, DaVinci Resolve`.
   - `##Categories` one or more of `Cinematics`, `Lighting`, `Environment Art`, comma separated.
 - **Content** folder with the images and videos:
-  - One file with `Thumbnail` in its name is the tile on the home page. It's cropped to 16:9. Square thumbnails keep their upper part and lose the bottom third, where the Unreal logo sits on the current ones.
+  - One file with `Thumbnail` in its name is the tile on the Projects page. It's cropped to 16:9. Square thumbnails keep their upper part and lose the bottom third, where the Unreal logo sits on the current ones.
   - Everything else shows on the project page in file name order, so number them: `01_FinVid.mp4`, `02_BeforeAfter.mp4`, `03_Still.png`.
   - The first video plays by itself, muted, and loops.
+  - The home page plays a short part of the project's first finished video (not a breakdown or before/after). To pick a different video or moment, ask Claude: it is set in `builder/site.json` under `reel`. A project with no video shows its thumbnail there.
   - Names with `BeforeAfter` get the caption "Before / After"; names with `Breakdown` get "Breakdown".
 
 Then run build.bat and preview.bat.

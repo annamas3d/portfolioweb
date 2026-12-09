@@ -26,49 +26,80 @@ const project = (n, extra = {}) => ({
 const tile = (n) => ({ project: project(n), thumb: set(`p-${n}`, 'thumb', 1500, 844) });
 const video = (base) => ({ url: `/media/p/${base}.mp4`, poster: `/media/p/${base}-poster.jpg`, width: 2560, height: 1440, bytes: 1 });
 
-test('home: filter links in the agreed order', () => {
-  const html = homePage({ site, bio, tiles: [], ogImage: og });
-  const labels = [...html.matchAll(/<nav class="filter"[\s\S]*?<\/nav>/g)][0][0].match(/>([^<]+)<\/a>/g).map((s) => s.slice(1, -4));
-  assert.deepEqual(labels, ['All', 'Cinematics', 'Lighting', 'Environment Art']);
-  assert.match(html, /href="#all"/);
-  assert.match(html, /href="#environment-art"/);
+const videoClip = (slug, extra = {}) => ({
+  kind: 'video', poster: `/media/${slug}/home-poster.jpg`, width: 1920, height: 1080, content: null,
+  sources: [{ height: 1080, url: `/media/${slug}/home-1080.mp4` }, { height: 720, url: `/media/${slug}/home-720.mp4` }], ...extra,
+});
+const reelTile = (n, clip = videoClip(`p-${n}`)) => ({ ...tile(n), clip });
+
+test('home: one project at a time, newest first, the first one showing', () => {
+  const html = homePage({ site, bio, tiles: [reelTile(8), reelTile(7, { kind: 'image' })], ogImage: og });
+  assert.deepEqual(html.match(/<div class="layer[^"]*"[^>]*>/g), [
+    '<div class="layer on" data-href="/projects/p-8/" data-title="Project 8" data-cats="Cinematics · Lighting">',
+    '<div class="layer" data-href="/projects/p-7/" data-title="Project 7" data-cats="Cinematics · Lighting">',
+  ]);
+  assert.match(html, /<video muted playsinline preload="none" poster="\/media\/p-8\/home-poster\.jpg" data-src="\/media\/p-8\/home-1080\.mp4" data-src-small="\/media\/p-8\/home-720\.mp4"><\/video>/);
+  assert.match(html, /data-href="\/projects\/p-7\/"[^>]*><picture>[^]*?alt=""/, 'a project without video shows its thumbnail');
+  assert.match(html, /<a class="stage-title" href="\/projects\/p-8\/">Project 8<\/a>/);
+  assert.match(html, /<span class="stage-cats">Cinematics · Lighting<\/span>/);
+  assert.match(html, /<script src="\/assets\/js\/stage\.js" defer><\/script>/);
+  assert.match(html, /<h1 class="visually-hidden">Selected work<\/h1>/);
+  assert.doesNotMatch(html, /filter\.js|class="filter"|class="tile"/, 'the grid and filters live on Projects now');
+});
+
+test('home: numbered buttons jump to a project, Pause stops, a link to all projects', () => {
+  const html = homePage({ site, bio, tiles: [reelTile(8), reelTile(7)], ogImage: og });
+  assert.match(html, /<button type="button" aria-label="Show Project 8" aria-current="true">01<\/button><button type="button" aria-label="Show Project 7">02<\/button>/);
+  assert.match(html, /<button type="button" class="stage-pause" aria-pressed="false">Pause<\/button>/);
+  assert.match(html, /<a class="all-link" href="\/projects\/">All projects<\/a>/);
+});
+
+test('home: a clip with black bars baked in carries the shape of its picture', () => {
+  const html = homePage({ site, bio, tiles: [reelTile(1, videoClip('p-1', { content: 2.39 }))], ogImage: og });
+  assert.match(html, /data-src-small="\/media\/p-1\/home-720\.mp4" data-content="2\.39"><\/video>/);
+});
+
+test('home: the first still loads at once, the others lazily', () => {
+  const imgs = homePage({ site, bio, tiles: [reelTile(3, { kind: 'image' }), reelTile(2, { kind: 'image' })], ogImage: og }).match(/<img [^>]*>/g);
+  assert.match(imgs[0], /loading="eager"[^>]*fetchpriority="high"/);
+  assert.match(imgs[1], /loading="lazy"/);
 });
 
 test('home: no availability line (Anna removed it; it stays on Contact)', () => {
-  const html = homePage({ site, bio, tiles: [], ogImage: og });
+  const html = homePage({ site, bio, tiles: [reelTile(1)], ogImage: og });
   assert.doesNotMatch(html, /Open to full-time roles/);
   assert.doesNotMatch(html, /class="intro"/);
   assert.match(contactPage({ site, bio, ogImage: og }), /Open to full-time roles/);
 });
 
-test('home: a tile links to its project, with the title and categories under the image', () => {
-  const html = homePage({ site, bio, tiles: [tile(1)], ogImage: og });
-  assert.match(html, /<a class="tile" href="\/projects\/p-1\/" data-categories="cinematics lighting">/);
-  assert.match(html, /<source type="image\/avif" srcset="\/media\/p-1\/thumb-640\.avif 640w, \/media\/p-1\/thumb-1280\.avif 1280w"/);
-  assert.match(html, /<img [^>]*width="1500" height="844"[^>]*alt="Project 1"/);
-  assert.match(html, /<\/picture><span class="tile-title">Project 1<\/span><span class="tile-cats">Cinematics · Lighting<\/span><\/a>/);
-  assert.doesNotMatch(html, /style="--a/);
+test('projects page: hashtag filters in the agreed order', () => {
+  const html = projectsPage({ site, bio, tiles: [tile(8)], ogImage: og });
+  const nav = html.match(/<nav class="filter" aria-label="Filter projects">[\s\S]*?<\/nav>/)[0];
+  assert.deepEqual(nav.match(/>([^<]+)<\/a>/g).map((s) => s.slice(1, -4)), ['All', '#Cinematics', '#Lighting', '#EnvironmentArt']);
+  assert.match(nav, /<a href="#all" aria-current="true">All<\/a>/);
+  assert.match(nav, /<a href="#environment-art">#EnvironmentArt<\/a>/);
   assert.match(html, /<script src="\/assets\/js\/filter\.js" defer><\/script>/);
 });
 
-test('home: the first six tiles load at once, the rest lazily', () => {
-  const tiles = Array.from({ length: 8 }, (_, i) => tile(i + 1));
-  const imgs = homePage({ site, bio, tiles, ogImage: og }).match(/<img [^>]*>/g);
-  assert.equal(imgs.length, 8);
-  imgs.slice(0, 6).forEach((t) => assert.match(t, /loading="eager"/));
-  imgs.slice(6).forEach((t) => assert.match(t, /loading="lazy"/));
-});
-
-test('projects page: one row per project, newest first, each a single link', () => {
+test('projects page: the 16:9 grid of every project, newest first, title and categories under each image', () => {
   const html = projectsPage({ site, bio, tiles: [tile(8), tile(7)], ogImage: og });
   assert.match(html, /<title>Projects \| Anna Maslenko<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/annamaslenko\.com\/projects\/">/);
   assert.match(html, /<a href="\/projects\/" aria-current="page">Projects<\/a>/);
-  assert.match(html, /<h1>Projects<\/h1>/);
-  const rows = html.match(/<li><a class="row" href="\/projects\/(p-\d)\/">/g);
-  assert.deepEqual(rows.map((r) => r.match(/p-\d/)[0]), ['p-8', 'p-7']);
-  assert.match(html, /<h2>Project 8<\/h2><p class="cats">Cinematics · Lighting<\/p><p class="summary">Desc\.<\/p>/);
-  assert.equal((html.match(/<picture>/g) || []).length, 2);
+  assert.match(html, /<div class="page-head"><h1>Projects<\/h1><\/div>/);
+  assert.deepEqual(html.match(/<a class="tile" href="\/projects\/(p-\d)\/"/g).map((r) => r.match(/p-\d/)[0]), ['p-8', 'p-7']);
+  assert.match(html, /<a class="tile" href="\/projects\/p-8\/" data-categories="cinematics lighting">/);
+  assert.match(html, /<source type="image\/avif" srcset="\/media\/p-8\/thumb-640\.avif 640w, \/media\/p-8\/thumb-1280\.avif 1280w"/);
+  assert.match(html, /<img [^>]*width="1500" height="844"[^>]*alt="Project 8"/);
+  assert.match(html, /<\/picture><span class="tile-title">Project 8<\/span><span class="tile-cats">Cinematics · Lighting<\/span><\/a>/);
+});
+
+test('projects page: the first six tiles load at once, the rest lazily', () => {
+  const tiles = Array.from({ length: 8 }, (_, i) => tile(i + 1));
+  const imgs = projectsPage({ site, bio, tiles, ogImage: og }).match(/<img [^>]*>/g);
+  assert.equal(imgs.length, 8);
+  imgs.slice(0, 6).forEach((t) => assert.match(t, /loading="eager"/));
+  imgs.slice(6).forEach((t) => assert.match(t, /loading="lazy"/));
 });
 
 test('project: the first media comes first, then title, categories, short description, breakdown, tags, the rest, nav', () => {
@@ -115,7 +146,7 @@ test('layout: menu, titles, canonical, fonts self-hosted, footer with copyright,
   assert.match(resume, /<link rel="canonical" href="https:\/\/annamaslenko\.com\/resume\/">/);
   assert.match(resume, /<a href="\/resume\/" aria-current="page">Resume<\/a>/);
   assert.match(resume, /<meta property="og:image" content="https:\/\/annamaslenko\.com\/media\/x\/og\.jpg">/);
-  const home = homePage({ site, bio, tiles: [], ogImage: og });
+  const home = homePage({ site, bio, tiles: [{ ...tile(1), clip: { kind: 'image' } }], ogImage: og });
   assert.match(home, /<title>Anna Maslenko \| Real-Time &amp; Cinematic Lighting Artist<\/title>/);
   const menu = home.match(/<nav class="main-nav"[\s\S]*?<\/nav>/)[0].match(/>([^<]+)<\/a>/g).map((s) => s.slice(1, -4));
   assert.deepEqual(menu, ['Home', 'Projects', 'Resume', 'Contact']);
@@ -126,6 +157,7 @@ test('layout: menu, titles, canonical, fonts self-hosted, footer with copyright,
     assert.match(p, /<link rel="stylesheet" href="\/assets\/fonts\/inter\/index\.css">/);
     assert.match(p, /<link rel="stylesheet" href="\/assets\/fonts\/archivo\/index\.css">/);
     assert.match(p, /<link rel="stylesheet" href="\/assets\/fonts\/ibm-plex-mono\/index\.css">/);
+    assert.match(p, /<link rel="stylesheet" href="\/assets\/fonts\/ibm-plex-mono-700\/index\.css">/, 'bold mono for the filter pills');
     assert.doesNotMatch(p, /instrument-serif/);
     assert.match(p, /<meta name="theme-color" content="#0f0f10">/);
     assert.match(p, /<html lang="en">/);
@@ -178,13 +210,6 @@ test('contact: the email is a mailto link but not plain text in the page', () =>
   assert.ok(decode(html).includes(`href="mailto:${site.email}"`));
   assert.match(html, new RegExp(site.links.linkedin.replace(/[.?/]/g, '\\$&')));
   assert.match(html, /Open to full-time roles/);
-});
-
-test('projects page: the excerpt runs longer than the meta description', () => {
-  const long = 'Word '.repeat(80).trim();
-  const html = projectsPage({ site, bio, tiles: [{ project: project(3, { descriptionText: long, summary: 'short' }), thumb: set('p-3', 'thumb', 1500, 844) }], ogImage: og });
-  const excerpt = html.match(/<p class="summary">([^<]*)<\/p>/)[1];
-  assert.ok(excerpt.length > 200 && excerpt.length <= 260, `excerpt length ${excerpt.length}`);
 });
 
 test('project: a square or portrait video is marked tall so it fits on screen, a wide one is not', () => {

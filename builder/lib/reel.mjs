@@ -1,0 +1,27 @@
+// Which part of which video each project plays on the home page. The choices live in
+// builder/site.json under "reel" > "clips", keyed by the project's address (its slug).
+// A project with no choice plays the start of its first finished video; one without
+// video shows its thumbnail.
+import { basename } from 'node:path';
+import { fileBase } from './text.mjs';
+
+export const CLIP_SECONDS = 9; // 8 s on screen, 1 s more for the fade into the next project
+
+export function reelChoice(site, project) {
+  const videos = project.media.filter((m) => m.kind === 'video');
+  const fallback = videos.find((m) => !m.caption) || videos[0];
+  const chosen = site.reel?.clips?.[project.slug];
+  let warning = null;
+  if (chosen) {
+    const hit = videos.find((m) => fileBase(basename(m.src)) === fileBase(chosen.video));
+    if (hit) {
+      const start = chosen.start || 0;
+      const seconds = chosen.end ? Math.min(chosen.end - start, CLIP_SECONDS) : CLIP_SECONDS;
+      return { kind: 'video', src: hit.src, start, seconds, content: chosen.content || null, warning };
+    }
+    warning = `${project.folder}: the home page clip "${chosen.video}" (builder/site.json, reel) is not in Content any more, `
+      + `so the home page shows ${fallback ? `the start of ${basename(fallback.src)}` : 'the thumbnail'}.`;
+  }
+  if (fallback) return { kind: 'video', src: fallback.src, start: 0, seconds: CLIP_SECONDS, content: null, warning };
+  return { kind: 'image', warning };
+}

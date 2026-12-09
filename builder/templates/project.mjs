@@ -1,7 +1,7 @@
 // One project: the first video or image large, then the text, then the rest of the media.
 import { escapeHtml as e } from '../lib/text.mjs';
 import { layout, picture } from './layout.mjs';
-import { categoryLabels } from './home.mjs';
+import { categoryLabels } from './projects.mjs';
 
 function videoBlock(v, first) {
   const play = first ? 'autoplay muted loop playsinline' : 'playsinline preload="metadata"';

@@ -8,7 +8,8 @@ import sharp from 'sharp';
 import { loadSite, scanProjects, readBio } from './lib/projects.mjs';
 import { createContext } from './lib/context.mjs';
 import { makeImageSet, makeOgImage } from './lib/images.mjs';
-import { encodeVideo } from './lib/video.mjs';
+import { encodeVideo, encodeClip } from './lib/video.mjs';
+import { reelChoice } from './lib/reel.mjs';
 import { prune } from './lib/prune.mjs';
 import { loadLogos } from './lib/logos.mjs';
 import { fileBase } from './lib/text.mjs';
@@ -29,6 +30,7 @@ const FONTS = [
   { pkg: '@fontsource-variable/inter', dir: 'inter' },
   { pkg: '@fontsource-variable/archivo', dir: 'archivo', css: 'wdth.css' },
   { pkg: '@fontsource/ibm-plex-mono', dir: 'ibm-plex-mono' },
+  { pkg: '@fontsource/ibm-plex-mono', dir: 'ibm-plex-mono-700', css: '700.css' }, // the Projects filter pills
 ];
 
 async function listFiles(dir, prefix = '') {
@@ -80,7 +82,15 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
         assets.push({ kind: 'image', set: await makeImageSet(ctx, { src: m.src, relDir, base, widths: site.images.stillWidths, full: true }), caption: m.caption });
       }
     }
-    built.push({ project: p, thumb, og, assets });
+    // The home page clip: a short, silent part of one video, or the thumbnail.
+    const choice = reelChoice(site, p);
+    if (choice.warning) warnings.push(choice.warning);
+    let clip = { kind: 'image' };
+    if (choice.kind === 'video') {
+      log(`  home clip from ${basename(choice.src)}`);
+      clip = { kind: 'video', content: choice.content, ...await encodeClip(ctx, { src: choice.src, relDir, start: choice.start, seconds: choice.seconds }) };
+    }
+    built.push({ project: p, thumb, og, assets, clip });
   }
 
   // Pages.
