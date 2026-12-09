@@ -47,6 +47,23 @@ export async function makeDocx(path, paragraphs, opts = {}) {
   return path;
 }
 
+/** A PNG with a smooth dark gradient, the kind of image that shows banding. */
+export async function makePng(path, width, height) {
+  const sharp = (await import('sharp')).default;
+  const px = Buffer.alloc(width * height * 3);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 3;
+      px[i] = Math.round((x / width) * 60);
+      px[i + 1] = Math.round((y / height) * 50);
+      px[i + 2] = 40;
+    }
+  }
+  await mkdir(dirname(path), { recursive: true });
+  await sharp(px, { raw: { width, height, channels: 3 } }).png().toFile(path);
+  return path;
+}
+
 /** Paragraphs shaped like Anna's real Info.docx files. */
 export function infoParagraphs({ title = 'Relight: Slay Animation', description = ['Night scene.'], software = 'Unreal Engine, DaVinci Resolve', categories } = {}) {
   const paras = [];
