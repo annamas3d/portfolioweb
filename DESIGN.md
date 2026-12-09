@@ -133,8 +133,8 @@ _WEBSITE/
 
 ### Hosting and going live
 
-- **Hosting:** a public GitHub repo `annamas3d/annamas3d.github.io`, served by GitHub Pages from `docs/`, with free HTTPS.
-  - It's a user site, so it's served from the root (`annamas3d.github.io/`). Page links then work both before and after the domain is connected.
+- **Hosting:** the public GitHub repo `annamas3d/portfolioweb`, served by GitHub Pages from `docs/`, with free HTTPS. (Planned as `annamas3d.github.io`; Anna created `portfolioweb` and chose to keep it, 2026-12-09.)
+  - With the custom domain the site is served from the root of annamaslenko.com, so the root-relative links work. The github.io address forwards to the domain.
 - **Publishing:** `publish.bat` commits and pushes. The first push asks Anna to sign in to GitHub in her browser.
 - **Domain:** Anna changes the DNS settings at her registrar herself. That's probably Namecheap, since the domain's current address belongs to them; to be confirmed. The domain gets:
   - four A records pointing to GitHub's Pages servers,
@@ -167,7 +167,7 @@ Exact spacing and type sizes within the brief; the encoder settings that come ou
 6. Inter typeface, no analytics.
 7. The Old West before/after image stays side by side, with no slider.
 8. About page gets Experience, Skills and Software from the screenshots in `Bio.docx`, as plain text and tags without software logos.
-9. The repo is named `annamas3d.github.io` so links work at the root.
+9. The repo was planned as `annamas3d.github.io`; Anna kept `portfolioweb`, which works the same once the domain is connected.
 10. Future City's Info.docx also gets a Categories line (Environment Art, Lighting, Cinematics), so it works as soon as it's renamed to active.
 
 Calls Claude made for the Quiet Cinema restyle (2026-12-09):

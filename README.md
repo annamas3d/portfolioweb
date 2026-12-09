@@ -48,7 +48,7 @@ It prints `Build stopped:` and the reason, usually naming the folder, for exampl
 
 ## Where the site lives
 
-- Code and files: the GitHub repository `annamas3d/annamas3d.github.io`.
+- Code and files: the public GitHub repository `annamas3d/portfolioweb`.
 - GitHub Pages serves the `docs` folder of the `main` branch (Settings, then Pages).
 - Domain records at the registrar:
   - `A` record for `@` pointing to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153
