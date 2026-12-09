@@ -64,6 +64,21 @@ export async function makePng(path, width, height) {
   return path;
 }
 
+/** A short test-pattern video made by ffmpeg. Silent unless opts.audio. */
+export async function makeVideo(path, seconds, { width = 640, height = 360, audio = false } = {}) {
+  const { spawnSync } = await import('node:child_process');
+  const ffmpeg = (await import('ffmpeg-static')).default;
+  await mkdir(dirname(path), { recursive: true });
+  const args = ['-y', '-f', 'lavfi', '-i', `testsrc2=size=${width}x${height}:rate=24:duration=${seconds}`];
+  if (audio) args.push('-f', 'lavfi', '-i', `sine=frequency=440:duration=${seconds}`);
+  args.push('-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p');
+  if (audio) args.push('-c:a', 'aac', '-shortest');
+  args.push(path);
+  const r = spawnSync(ffmpeg, args, { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(r.stderr.slice(-500));
+  return path;
+}
+
 /** Paragraphs shaped like Anna's real Info.docx files. */
 export function infoParagraphs({ title = 'Relight: Slay Animation', description = ['Night scene.'], software = 'Unreal Engine, DaVinci Resolve', categories } = {}) {
   const paras = [];
