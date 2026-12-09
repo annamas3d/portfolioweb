@@ -80,6 +80,7 @@ export async function scanProjects(sourceRoot, site) {
     .filter((d) => d.isDirectory() && /^\d+_/.test(d.name) && !/_NotActive$/i.test(d.name))
     .map((d) => d.name);
   const projects = [];
+  if (folders.length === 0) throw new Error(`No projects to show: no numbered folder without _NotActive (like 01_Name) was found in ${sourceRoot}. Nothing was built, so nothing can be published.`);
   for (const folder of folders) projects.push(await readProject(sourceRoot, folder, site));
   return projects.sort((a, b) => b.number - a.number);
 }

@@ -102,3 +102,9 @@ test('readBio reads name, title and summary', async () => {
   assert.match(bio.summaryHtml, /<a href="https:\/\/www\.artstation\.com\/karimyasser1"/);
   assert.match(bio.summaryText, /^Based in Prague\. Mentored by/);
 });
+
+test('no active project folders stops the build instead of making an empty site', async () => {
+  const root = await tmpDir();
+  await project(root, '03_Korek_FutureCity_NotActive', infoParagraphs(), ['00_Thumbnail.png']);
+  await assert.rejects(scanProjects(root, site), /No projects to show/);
+});

@@ -65,13 +65,16 @@ export async function makePng(path, width, height) {
 }
 
 /** A short test-pattern video made by ffmpeg. Silent unless opts.audio. */
-export async function makeVideo(path, seconds, { width = 640, height = 360, audio = false } = {}) {
+export async function makeVideo(path, seconds, { width = 640, height = 360, audio = false, codec = 'libx264' } = {}) {
   const { spawnSync } = await import('node:child_process');
   const ffmpeg = (await import('ffmpeg-static')).default;
   await mkdir(dirname(path), { recursive: true });
-  const args = ['-y', '-f', 'lavfi', '-i', `testsrc2=size=${width}x${height}:rate=24:duration=${seconds}`];
+  // testsrc2 is 4:2:0 and rounds odd sizes; the RGB testsrc keeps them.
+  const pattern = codec === 'libx264' ? 'testsrc2' : 'testsrc';
+  const args = ['-y', '-f', 'lavfi', '-i', `${pattern}=size=${width}x${height}:rate=24:duration=${seconds}`];
   if (audio) args.push('-f', 'lavfi', '-i', `sine=frequency=440:duration=${seconds}`);
-  args.push('-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p');
+  // codec 'png' (in a .mov) keeps odd frame sizes, like some QuickTime exports; libx264 would round them.
+  args.push(...(codec === 'libx264' ? ['-c:v', 'libx264', '-preset', 'ultrafast', '-pix_fmt', 'yuv420p'] : ['-c:v', codec]));
   if (audio) args.push('-c:a', 'aac', '-shortest');
   args.push(path);
   const r = spawnSync(ffmpeg, args, { encoding: 'utf8' });

@@ -16,7 +16,8 @@ export function ffmpegArgs(src, out, v) {
     '-map', '0:v:0', '-map', '0:a:0?',
     '-c:v', 'libx264', '-preset', v.preset, '-crf', String(v.crf), '-profile:v', 'high', '-pix_fmt', 'yuv420p',
     // Cap the height, not the width: side-by-side before/after clips (3840x1080) keep 1080p per half.
-    '-vf', `scale=-2:'min(${v.maxHeight},ih)':flags=lanczos`,
+    // H.264 needs an even height: an odd one (1079) loses its last row rather than being rescaled.
+    '-vf', `scale=-2:'min(${v.maxHeight},ih)':flags=lanczos,crop=iw:trunc(ih/2)*2:0:0`,
     '-x264-params', 'aq-mode=3',
     '-c:a', 'aac', '-b:a', v.audioBitrate,
     '-movflags', '+faststart',

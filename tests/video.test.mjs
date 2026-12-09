@@ -75,3 +75,11 @@ test('an unchanged video is not encoded again', async () => {
   assert.equal((await stat(out)).mtimeMs, before);
   assert.deepEqual([v.width, v.height], [640, 360]);
 });
+
+test('a clip with an odd pixel height still encodes, at an even height', async () => {
+  const { dir, ctx } = await setup();
+  const src = await makeVideo(join(dir, 'src', 'odd.mov'), 1, { width: 1920, height: 1079, codec: 'png' });
+  const v = await encodeVideo(ctx, { src, relDir: 'media/demo', base: 'odd' });
+  assert.equal(v.width, 1920);
+  assert.equal(v.height, 1078);
+});
