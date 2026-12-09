@@ -108,6 +108,11 @@ _WEBSITE/
   - Each file must stay under 100 MB (GitHub's limit), and the whole site under about 700 MB (GitHub Pages allows 1 GB).
 - **Quality check before batch encoding:** encode one fog-heavy video (Derelict Corridor) and put frames from the original next to the compressed ones. Anna approves before the rest are encoded. If gradients band, raise the bitrate or the resolution (1440p) within the size budget.
 - **Repeat builds:** files are re-encoded only when their source changed, so builds after the first one are fast.
+- **Approved 2026-12-09 (after the quality check):**
+  - Anna chose 1440p over 1080p.
+  - Settings: H.264 High, CRF 16, preset slow, `aq-mode=3`, AAC 192k, `+faststart`.
+  - Height is capped at 1440, not width, so the 3840×1080 side-by-side Before/After videos keep full height per half.
+  - Derelict Corridor result: 3840×2160, 220 MB → 2560×1440, 32.7 MB, SSIM 0.991.
 
 ### Look
 

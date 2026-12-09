@@ -24,15 +24,20 @@ test('ffmpegArgs carries the agreed quality settings', () => {
   assert.ok(args.endsWith('out.mp4'));
 });
 
-async function setup() {
+async function setup(video = {}) {
   const dir = await tmpDir();
   const docsDir = join(dir, 'docs');
   const cacheFile = join(dir, '.cache', 'media.json');
-  return { dir, docsDir, cacheFile, ctx: await createContext({ docsDir, cacheFile, site }) };
+  const s = { ...site, video: { ...site.video, ...video } };
+  return { dir, docsDir, cacheFile, ctx: await createContext({ docsDir, cacheFile, site: s }) };
 }
 
-test('a silent 1440p clip is scaled to 1920 wide with a poster', async () => {
-  const { dir, docsDir, ctx } = await setup();
+test('videos are capped at 1440p, as Anna chose after the quality check', () => {
+  assert.equal(site.video.maxHeight, 1440);
+});
+
+test('a clip taller than the cap is scaled down, with a poster', async () => {
+  const { dir, docsDir, ctx } = await setup({ maxHeight: 1080 });
   const src = await makeVideo(join(dir, 'src', 'clip.mp4'), 2, { width: 2560, height: 1440 });
   const v = await encodeVideo(ctx, { src, relDir: 'media/demo', base: 'clip' });
   assert.equal(v.url, '/media/demo/clip.mp4');
