@@ -43,12 +43,13 @@ export function layout({ site, bio, title, description, path, ogImage, active, b
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0c0e">
+<meta name="theme-color" content="#0f0f10">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/fonts/inter/index.css">
-<link rel="stylesheet" href="/assets/fonts/instrument-serif/index.css">
+<link rel="stylesheet" href="/assets/fonts/archivo/index.css">
+<link rel="stylesheet" href="/assets/fonts/ibm-plex-mono/index.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 ${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 </head>

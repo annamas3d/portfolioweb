@@ -45,7 +45,7 @@ test('home: a tile links to its project, with the title and categories under the
   assert.match(html, /<a class="tile" href="\/projects\/p-1\/" data-categories="cinematics lighting">/);
   assert.match(html, /<source type="image\/avif" srcset="\/media\/p-1\/thumb-640\.avif 640w, \/media\/p-1\/thumb-1280\.avif 1280w"/);
   assert.match(html, /<img [^>]*width="1500" height="844"[^>]*alt="Project 1"/);
-  assert.match(html, /<\/picture><span class="tile-title">Project 1<\/span><span class="tile-cats">Cinematics, Lighting<\/span><\/a>/);
+  assert.match(html, /<\/picture><span class="tile-title">Project 1<\/span><span class="tile-cats">Cinematics · Lighting<\/span><\/a>/);
   assert.doesNotMatch(html, /style="--a/);
   assert.match(html, /<script src="\/assets\/js\/filter\.js" defer><\/script>/);
 });
@@ -66,7 +66,7 @@ test('projects page: one row per project, newest first, each a single link', () 
   assert.match(html, /<h1>Projects<\/h1>/);
   const rows = html.match(/<li><a class="row" href="\/projects\/(p-\d)\/">/g);
   assert.deepEqual(rows.map((r) => r.match(/p-\d/)[0]), ['p-8', 'p-7']);
-  assert.match(html, /<h2>Project 8<\/h2><p class="cats">Cinematics, Lighting<\/p><p class="summary">Desc\.<\/p>/);
+  assert.match(html, /<h2>Project 8<\/h2><p class="cats">Cinematics · Lighting<\/p><p class="summary">Desc\.<\/p>/);
   assert.equal((html.match(/<picture>/g) || []).length, 2);
 });
 
@@ -79,7 +79,7 @@ test('project: the first media comes first, then title, categories, short descri
   const p = project(6, { descriptionHtml: '<p>Short.</p>\n<p>Longer breakdown.</p>\n<ol><li>Step</li></ol>' });
   const html = projectPage({ site, bio, project: p, assets, prev: null, next: project(5), ogImage: og });
   const at = (s) => { const i = html.indexOf(s); assert.ok(i >= 0, `missing ${s}`); return i; };
-  const order = [at('01-video-fin.mp4'), at('<h1>Project 6</h1>'), at('<p class="cats">Cinematics, Lighting</p>'), at('<p class="lead">Short.</p>'),
+  const order = [at('01-video-fin.mp4'), at('<h1>Project 6</h1>'), at('<p class="cats">Cinematics · Lighting</p>'), at('<p class="lead">Short.</p>'),
     at('<div class="breakdown"><p>Longer breakdown.</p>'), at('<ul class="software">'), at('02-beforeafter.mp4'), at('03-still-full.jpg'), at('class="project-nav"')];
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   const videos = html.match(/<video [^>]*>/g);
@@ -123,7 +123,10 @@ test('layout: menu, titles, canonical, both fonts self-hosted, footer with the e
   for (const p of pages) {
     assert.doesNotMatch(p, /fonts\.googleapis|google-analytics|googletagmanager/);
     assert.match(p, /<link rel="stylesheet" href="\/assets\/fonts\/inter\/index\.css">/);
-    assert.match(p, /<link rel="stylesheet" href="\/assets\/fonts\/instrument-serif\/index\.css">/);
+    assert.match(p, /<link rel="stylesheet" href="\/assets\/fonts\/archivo\/index\.css">/);
+    assert.match(p, /<link rel="stylesheet" href="\/assets\/fonts\/ibm-plex-mono\/index\.css">/);
+    assert.doesNotMatch(p, /instrument-serif/);
+    assert.match(p, /<meta name="theme-color" content="#0f0f10">/);
     assert.match(p, /<html lang="en">/);
     const footer = p.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
     assert.ok(decode(footer).includes(`href="mailto:${site.email}">${site.email}</a>`), 'footer shows the email');

@@ -23,9 +23,11 @@ const ASSETS = join(HERE, 'assets');
 const require = createRequire(import.meta.url);
 const WARN_BYTES = 700 * 1024 * 1024;
 const MAX_BYTES = 950 * 1024 * 1024;
+// css: which stylesheet of the package to ship (Archivo's wdth.css carries the wide cuts).
 const FONTS = [
   { pkg: '@fontsource-variable/inter', dir: 'inter' },
-  { pkg: '@fontsource/instrument-serif', dir: 'instrument-serif' },
+  { pkg: '@fontsource-variable/archivo', dir: 'archivo', css: 'wdth.css' },
+  { pkg: '@fontsource/ibm-plex-mono', dir: 'ibm-plex-mono' },
 ];
 
 async function listFiles(dir, prefix = '') {
@@ -98,7 +100,7 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
   // Static assets, self-hosted fonts, icons.
   for (const rel of await listFiles(ASSETS)) await copy(join(ASSETS, ...rel.split('/')), `assets/${rel}`);
   for (const font of FONTS) {
-    const fontCssPath = require.resolve(`${font.pkg}/index.css`);
+    const fontCssPath = require.resolve(`${font.pkg}/${font.css || 'index.css'}`);
     const fontCss = await readFile(fontCssPath, 'utf8');
     await put(`assets/fonts/${font.dir}/index.css`, fontCss);
     for (const m of new Set([...fontCss.matchAll(/url\(\.\/files\/([^)]+)\)/g)].map((x) => x[1]))) {

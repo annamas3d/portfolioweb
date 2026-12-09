@@ -2,9 +2,9 @@
 import { escapeHtml as e } from '../lib/text.mjs';
 import { layout, picture } from './layout.mjs';
 
-/** "Cinematics, Lighting" from a project's category ids. */
+/** "Cinematics · Lighting" from a project's category ids. */
 export function categoryLabels(site, ids) {
-  return ids.map((id) => site.categories.find((c) => c.id === id)?.label || id).join(', ');
+  return ids.map((id) => site.categories.find((c) => c.id === id)?.label || id).join(' · ');
 }
 
 export function homePage({ site, bio, tiles, ogImage }) {

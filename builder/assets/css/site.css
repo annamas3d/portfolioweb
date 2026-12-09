@@ -1,13 +1,16 @@
-/* annamaslenko.com, "Quiet Cinema": dark and calm like a film title card. The work leads. */
+/* annamaslenko.com: a warm near-black page under one sodium streetlight. The work leads;
+   amber marks only what you can click. Archivo (wide) names things, Inter tells,
+   IBM Plex Mono labels, like render info. */
 :root {
-  --bg: #0b0c0e;
-  --surface: #121418;
-  --surface-hover: #1a1d22;
-  --text: #ece9e4;
-  --muted: #8a8f98;
-  --accent: #5e9c98;
-  --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --bg: #0f0f10;
+  --surface: #1a1a1c;
+  --surface-hover: #242427;
+  --text: #ece8e1;
+  --muted: #8a867f;
+  --accent: #e8a23b;
+  --display: 'Archivo Variable', Archivo, system-ui, sans-serif;
   --sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --max: 1440px;
   --pad: 32px;
   --gap: 8px;
@@ -15,7 +18,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scrollbar-color: #2a2e35 var(--bg); }
+html { -webkit-text-size-adjust: 100%; scrollbar-color: #2e2d2b var(--bg); }
 html:has(dialog[open]) { overflow: hidden; }
 body {
   margin: 0;
@@ -55,14 +58,34 @@ p { text-wrap: pretty; }
   padding-inline: var(--pad);
 }
 
-/* Small uppercase voice: tagline, tabs, menu, categories, labels. */
-.role, .filter a, .main-nav a, .cats, .tile-cats, .page h2, .project-nav span, .project-nav .all,
-.media-item figcaption, .contact-list span, .lb-count {
+/* Names: Archivo, expanded. Your name, page headings, project titles. */
+.brand .name, .page h1, .project-head h1, .row-text h2, .tile-title, .project-nav .prev, .project-nav .next {
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* Interface labels in small uppercase Inter: tagline, menu, tabs, section labels. */
+.role, .filter a, .main-nav a, .resume h2, .project-nav span, .project-nav .all {
   font-family: var(--sans);
   font-size: 13px;
   font-weight: 500;
+  font-stretch: 100%;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Metadata in IBM Plex Mono, set like render info: categories, software, dates, captions. */
+.cats, .tile-cats, .software, .tags, .experience .meta, .media-item figcaption, .contact-list span, .lb-count {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -73,18 +96,19 @@ p { text-wrap: pretty; }
 }
 .brand .name {
   display: inline-block;
-  font-family: var(--serif);
-  font-size: 34px;
+  font-size: 22px;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.01em;
 }
-.home .brand .name { font-size: clamp(56px, 5vw, 72px); }
+.home .brand .name { font-size: clamp(34px, 4.2vw, 60px); letter-spacing: -0.015em; }
 .home .site-header { padding-top: 72px; padding-bottom: 0; }
 .brand .role { margin: 12px 0 0; }
-.home .brand .role { margin-top: 18px; font-size: 14px; }
-.main-nav { display: flex; gap: 28px; padding-top: 6px; }
+.home .brand .role { margin-top: 20px; font-size: 14px; }
+.main-nav { display: flex; gap: 28px; padding-top: 2px; }
+.home .main-nav { padding-top: 10px; }
 .main-nav a { padding: 4px 0; }
-.main-nav a:hover, .main-nav a[aria-current] { color: var(--text); }
+.main-nav a[aria-current] { color: var(--text); }
+.main-nav a:hover { color: var(--accent); }
 
 /* Home */
 .home-intro { padding-top: 20px; }
@@ -96,8 +120,8 @@ p { text-wrap: pretty; }
 }
 .filter::-webkit-scrollbar { display: none; }
 .filter a { flex: none; padding-bottom: 6px; border-bottom: 1px solid transparent; }
-.filter a:hover { color: var(--text); }
 .filter a[aria-current] { color: var(--text); border-bottom-color: var(--accent); }
+.filter a:hover { color: var(--accent); }
 
 .grid {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -108,14 +132,15 @@ p { text-wrap: pretty; }
 .tile picture { display: block; aspect-ratio: 16 / 9; background: var(--surface); overflow: hidden; }
 .tile img { width: 100%; height: 100%; object-fit: cover; }
 .tile:hover img, .tile:focus-visible img { filter: brightness(1.12); }
-.tile-title { display: block; margin-top: 14px; font-size: 15px; font-weight: 500; line-height: 1.4; }
-.tile-cats { display: block; margin-top: 4px; font-size: 12px; text-transform: none; letter-spacing: 0.01em; }
+.tile-title { display: block; margin-top: 14px; font-size: 15px; line-height: 1.35; }
+.tile:hover .tile-title, .tile:focus-visible .tile-title { color: var(--accent); }
+.tile-cats { display: block; margin-top: 4px; font-size: 12px; }
 
 /* Inner pages */
 .page { padding-top: 48px; padding-bottom: 96px; }
-.page h1 { margin: 0 0 48px; font-family: var(--sans); font-size: 32px; font-weight: 500; letter-spacing: -0.015em; line-height: 1.2; }
-.page h2 { margin: 72px 0 20px; }
-.page section:first-of-type h2 { margin-top: 64px; }
+.page h1 { margin: 0 0 48px; font-size: 34px; line-height: 1.15; }
+.resume h2 { margin: 72px 0 20px; }
+.resume section:first-of-type h2 { margin-top: 64px; }
 
 /* Projects: compact rows */
 .project-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 48px; }
@@ -123,7 +148,8 @@ p { text-wrap: pretty; }
 .row-media picture { display: block; aspect-ratio: 16 / 9; background: var(--surface); overflow: hidden; }
 .row-media img { width: 100%; height: 100%; object-fit: cover; }
 .row:hover img, .row:focus-visible img { filter: brightness(1.12); }
-.row-text h2 { margin: 0; font-family: var(--serif); font-size: 36px; line-height: 1.1; letter-spacing: -0.005em; text-transform: none; color: var(--text); }
+.row-text h2 { margin: 0; font-size: 28px; line-height: 1.15; }
+.row:hover h2, .row:focus-visible h2 { color: var(--accent); }
 .row-text .cats { margin: 12px 0 0; }
 .row-text .summary { margin: 16px 0 0; max-width: 60ch; color: var(--text); }
 
@@ -131,12 +157,12 @@ p { text-wrap: pretty; }
 .project { padding-top: 8px; }
 .hero { margin-bottom: 56px; }
 .media-item { margin: 0; }
-.media-item video, .media-item img { width: 100%; background: #000; }
+.media-item video, .media-item img { width: 100%; background: var(--surface); }
 .media-item.tall video { width: auto; max-width: 100%; max-height: 80svh; }
 .zoom { display: block; cursor: zoom-in; }
 .media-item figcaption { padding-top: 12px; font-size: 12px; }
 .project-head { max-width: 760px; }
-.project-head h1 { margin: 0; font-family: var(--serif); font-size: clamp(40px, 4vw, 56px); line-height: 1.05; letter-spacing: -0.01em; }
+.project-head h1 { margin: 0; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; }
 .project-head .cats { margin: 16px 0 0; }
 .lead { margin: 32px 0 0; font-size: 20px; line-height: 1.55; letter-spacing: -0.005em; }
 .breakdown { margin-top: 28px; }
@@ -147,28 +173,32 @@ p { text-wrap: pretty; }
 .breakdown li { margin-bottom: 0.6em; padding-left: 0.2em; }
 .breakdown li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 .lead a, .breakdown a, .bio a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.software, .tags { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.software li, .tags li { background: var(--surface); padding: 5px 11px; font-size: 13px; color: var(--muted); }
+
+/* Software and skills: one mono line, "Unreal Engine · DaVinci Resolve". */
+.software, .tags { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 2px; }
+/* The dot ends each item, so a wrapped line never starts with one. */
+.software li:not(:last-child)::after, .tags li:not(:last-child)::after { content: '·'; content: '·' / ''; margin: 0 0.6em; color: var(--muted); }
+
 .project .media { display: grid; gap: 32px; margin-top: 80px; }
 .project-nav {
   margin-top: 96px; padding-bottom: 32px;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px;
 }
-.project-nav .prev, .project-nav .next { display: flex; flex-direction: column; gap: 6px; font-family: var(--serif); font-size: 26px; line-height: 1.15; }
+.project-nav .prev, .project-nav .next { display: flex; flex-direction: column; gap: 8px; font-size: 20px; line-height: 1.2; }
 .project-nav .next { text-align: right; align-items: flex-end; }
 .project-nav span { font-size: 12px; }
-.project-nav a:hover, .project-nav .all:hover { color: var(--text); }
-.project-nav .all { padding-bottom: 4px; }
+.project-nav .prev:hover, .project-nav .next:hover, .project-nav .all:hover { color: var(--accent); }
+.project-nav .all { padding-bottom: 2px; }
 
 /* Resume */
 .bio { max-width: 66ch; }
 .bio p { margin: 0 0 1em; }
 .bio p:first-child { font-size: 20px; line-height: 1.55; }
-.tags { margin-top: 0; }
+.tags { margin-top: 0; max-width: 80ch; font-size: 14px; color: var(--text); }
 .experience { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; max-width: 66ch; }
-.experience h3 { margin: 0; font-size: 18px; font-weight: 500; letter-spacing: -0.005em; }
+.experience h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.005em; }
 .experience .company { margin: 2px 0 0; }
-.experience .meta { margin: 2px 0 10px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.experience .meta { margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
 .experience p:last-child { margin: 0; }
 
 /* Contact */
@@ -183,13 +213,13 @@ p { text-wrap: pretty; }
 /* Footer: the email only */
 .site-footer { padding-top: 96px; padding-bottom: 48px; }
 .site-footer a { font-size: 14px; color: var(--muted); }
-.site-footer a:hover { color: var(--text); }
+.site-footer a:hover { color: var(--accent); }
 
 /* Image viewer */
 .lightbox {
   width: 100vw; height: 100dvh; max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0;
-  background: rgba(11, 12, 14, 0.97); color: var(--text);
+  background: rgba(15, 15, 16, 0.97); color: var(--text);
 }
 .lightbox::backdrop { background: transparent; }
 .lightbox[open] { display: grid; place-items: center; }
@@ -199,7 +229,7 @@ p { text-wrap: pretty; }
   width: 44px; height: 44px; padding: 0;
   background: var(--surface); color: var(--text); border: 0; cursor: pointer;
 }
-.lightbox button:hover { background: var(--surface-hover); }
+.lightbox button:hover { background: var(--surface-hover); color: var(--accent); }
 .lightbox button svg { width: 20px; height: 20px; }
 .lb-close { top: 16px; right: 16px; }
 .lb-prev { left: 16px; top: 50%; translate: 0 -50%; }
@@ -211,7 +241,7 @@ p { text-wrap: pretty; }
 @media (max-width: 1024px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; }
-  .row-text h2 { font-size: 30px; }
+  .row-text h2 { font-size: 24px; }
 }
 
 /* Phone: one column */
@@ -219,20 +249,21 @@ p { text-wrap: pretty; }
   :root { --pad: 20px; }
   .site-header { flex-direction: column; gap: 20px; padding-top: 28px; padding-bottom: 28px; }
   .home .site-header { padding-top: 48px; }
-  .main-nav { gap: 22px; padding-top: 0; }
+  .main-nav, .home .main-nav { gap: 22px; padding-top: 0; }
   .filter { gap: 16px; padding-top: 48px; }
   .filter a { font-size: 12px; letter-spacing: 0.06em; }
   .grid { grid-template-columns: 1fr; gap: 32px; }
   .page { padding-top: 24px; }
+  .page h1 { font-size: 28px; margin-bottom: 36px; }
   .row { grid-template-columns: 1fr; gap: 16px; }
-  .row-text h2 { font-size: 30px; }
+  .row-text h2 { font-size: 24px; }
   .project { padding-inline: 0; }
   .project-head, .project-nav, .media-item figcaption { padding-inline: var(--pad); }
   .hero { margin-bottom: 40px; }
   .lead { font-size: 18px; }
   .project .media { margin-top: 56px; gap: 20px; }
   .project-nav { grid-template-columns: 1fr 1fr; margin-top: 72px; }
-  .project-nav .prev, .project-nav .next { font-size: 21px; }
+  .project-nav .prev, .project-nav .next { font-size: 17px; }
   .project-nav .all { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
   .contact-list li { grid-template-columns: 1fr; gap: 4px; }
   .lb-prev, .lb-next { top: auto; bottom: 8px; translate: none; }

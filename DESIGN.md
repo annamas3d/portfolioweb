@@ -1,6 +1,6 @@
 # annamaslenko.com: design
 
-Date: 2026-12-09. Status: approved by Anna on 2026-12-09. Restyled the same day to Anna's "Quiet Cinema" brief after her first review (see Look); her answers to the open points are recorded where they apply.
+Date: 2026-12-09. Status: approved by Anna on 2026-12-09. Restyled the same day to Anna's "Quiet Cinema" brief after her first review, then given her warm "sodium light" type and palette that evening (see Look); her answers to the open points are recorded where they apply.
 
 ## What and why
 
@@ -12,7 +12,7 @@ After the first review she asked that it not look exactly like ArtStation. It fo
 
 ## Goals
 
-- Home page: the name "Anna Maslenko" in large Instrument Serif, "Real-Time & Cinematic Lighting Artist" under it, the line "Open to full-time roles and long-term freelance, remote or on site.", category tabs All / Cinematics / Lighting / Environment Art, and a grid of every project, all clickable.
+- Home page: the name "Anna Maslenko" in large, wide Archivo, "Real-Time & Cinematic Lighting Artist" under it, the line "Open to full-time roles and long-term freelance, remote or on site.", category tabs All / Cinematics / Lighting / Environment Art, and a grid of every project, all clickable.
 - Menu: Home / Projects / Resume / Contact (Anna, 2026-12-09).
 - Projects page: every project as a compact row to scroll through: a 16:9 image on the left; title, categories and the start of the description beside it (Anna chose compact rows, 2026-12-09).
 - One page per project (details below).
@@ -77,20 +77,20 @@ _WEBSITE/
 ### Home grid
 
 - 3 columns on desktop, 2 on tablets, 1 on phones. 16:9 tiles, 8 px gaps, max width 1440 px, 32 px side padding.
-- The project title sits under each tile in small Inter, with its categories in muted text.
+- The project title sits under each tile in small, wide Archivo, with its categories in IBM Plex Mono, muted, separated by "·".
 - Thumbnails are cropped to 16:9. Five squares (1500×1500) have the Unreal logo baked in from about 72% down, so their 16:9 window ends at 69% of the height, above the logo (Anna approved the crops 2026-12-09). The Korek thumbnails are already 16:9.
 - Hover only brightens the tile slightly. No zoom, gradient, shadow or animation.
 - The filter switches instantly with no page reload.
 
 ### Projects page
 
-- Address `/projects/`. A heading, then one row per project, newest first: the 16:9 thumbnail on the left, then the title in Instrument Serif, the categories in muted text and the start of the description. The whole row is one link.
+- Address `/projects/`. A heading, then one row per project, newest first: the 16:9 thumbnail on the left, then the title in wide Archivo, the categories in IBM Plex Mono and the start of the description. The whole row is one link.
 - On phones the image sits above the text.
 
 ### Project page
 
 - Top: the first video or image, large.
-- Then the title in Instrument Serif and the categories, the short description (the first paragraph of her Description), the technical breakdown (the rest of it, as she wrote it), and the software as tags.
+- Then the title in wide Archivo and the categories, the short description (the first paragraph of her Description), the technical breakdown (the rest of it, as she wrote it), and the software as one IBM Plex Mono line ("Unreal Engine · DaVinci Resolve").
 - Then the remaining videos and images, then links to the previous and next project and back to all work.
 - The first video autoplays muted and loops, with controls so viewers can turn sound on. Other videos play on click.
 - Stills open full size in a viewer (arrow keys, Esc to close), without animation.
@@ -119,10 +119,11 @@ _WEBSITE/
 
 ### Look
 
-"Quiet Cinema", from Anna's brief (2026-12-09):
-- Colours: background #0B0C0E, surface #121418, text #ECE9E4, muted text #8A8F98, one accent, muted teal #5E9C98, used only for the active tab, links and keyboard focus.
-- Fonts: Instrument Serif for the name and project titles, Inter for everything else. Both are hosted with the site rather than loaded from Google, so nothing goes out to third parties.
-- Name in Instrument Serif at 56 to 72 px on the home page. Tagline and tabs in Inter 13 to 14 px, uppercase, letter spacing 0.08em, muted. The active tab has a thin accent underline.
+The layout is "Quiet Cinema" from Anna's first brief (2026-12-09). Type and colour come from her second brief the same evening: a warm near-black page under one sodium streetlight.
+- Colours: background #0F0F10 (near-black, slightly warm), cards and placeholders #1A1A1C (dark charcoal), main text #ECE8E1 (warm off-white), secondary text #8A867F (warm grey), and one accent, sodium streetlight amber #E8A23B.
+- Her three rules: the accent only on things you can click (links, hover, the active tab underline, keyboard focus); no coloured panels or gradients next to the renders; the grey only for small labels, the off-white for body text. Contrast: off-white 15.7:1, grey 5.3:1, amber 8.8:1 on the background.
+- Fonts: Archivo, expanded (wide), SemiBold to Bold, for the name, page headings and project titles. Inter Regular for descriptions and the bio, and in small uppercase for the interface labels (tagline, menu, tabs, section labels). IBM Plex Mono for metadata, set like render info: categories, software, dates, captions, the image counter. All three are hosted with the site rather than loaded from Google, so nothing goes out to third parties.
+- Name in Archivo Bold, expanded, up to 60 px on the home page and 22 px on the other pages. Tagline and tabs in Inter 13 to 14 px, uppercase, letter spacing 0.08em, warm grey. The active tab has a thin amber underline; hover turns links and titles amber, and thumbnails brighten.
 - No engine logos or badges on thumbnails, no gradients, no shadows, no animation. Left aligned, generous spacing, no decorative elements.
 - No em or en dashes in the site's own wording. A title written with a spaced dash is shown with a colon instead (BandBox Studio: Cinematic Product Teaser).
 - The footer shows the email address only.
@@ -177,3 +178,10 @@ Calls Claude made for the Quiet Cinema restyle (2026-12-09):
 13. The availability line sits on the home page under the tagline, and stays on the Contact page.
 14. The footer drops the "© year" line and the LinkedIn and ArtStation links (they stay on Contact), so it shows the email only, as the brief says.
 15. Thumbnail and share images use the logo-free 16:9 crop.
+
+Calls Claude made for the sodium light type and palette (2026-12-09):
+
+16. Archivo goes on page headings (Projects, Resume, Contact) as well as the name and project titles, since the brief gives it the Headings role. Job titles on the Resume stay in Inter.
+17. IBM Plex Mono is used for metadata only, in normal case. The menu, tabs, tagline and section labels stay in small uppercase Inter, so the mono reads as render info rather than decoration.
+18. Software and skills become one mono line separated by "·" instead of grey pills, following her "UE5 · Blender · DaVinci" example. On the Resume they are off-white, because there they are the content; on project pages they stay grey as metadata. No years are shown, since the Info.docx files have none.
+19. Name sizes: up to 60 px on the home page (expanded Bold is much wider than the old serif), 22 px on other pages; 34 px on a 360 px phone so it never wraps.
