@@ -158,3 +158,15 @@ test('projects page: the excerpt runs longer than the meta description', () => {
   const excerpt = html.match(/<p class="summary">([^<]*)<\/p>/)[1];
   assert.ok(excerpt.length > 200 && excerpt.length <= 260, `excerpt length ${excerpt.length}`);
 });
+
+test('project: a square or portrait video is marked tall so it fits on screen, a wide one is not', () => {
+  const assets = [
+    { kind: 'video', video: { ...video('01-finvid'), width: 1440, height: 1440 }, caption: null },
+    { kind: 'video', video: video('02-wide'), caption: null },
+  ];
+  const html = projectPage({ site, bio, project: project(8), assets, prev: null, next: project(7), ogImage: og });
+  const figures = html.match(/<figure class="[^"]*">\s*<video[^>]*src="[^"]+"/g);
+  assert.equal(figures.length, 2);
+  assert.match(figures[0], /class="media-item video tall"/);
+  assert.match(figures[1], /class="media-item video"/);
+});

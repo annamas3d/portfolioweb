@@ -28,7 +28,9 @@ export function projectPage({ site, bio, project: p, assets, prev, next, ogImage
       inner = `<a class="zoom" href="${a.set.full}" data-width="${a.set.width}" data-height="${a.set.height}">${pic}</a>`;
     }
     const caption = a.caption ? `<figcaption>${e(a.caption)}</figcaption>` : '';
-    return `<figure class="media-item ${a.kind}">${inner}${caption}</figure>`;
+    // Square and portrait videos (squarer than 3:2) are capped to the screen height in site.css.
+    const tall = a.kind === 'video' && a.video.width < a.video.height * 1.5;
+    return `<figure class="media-item ${a.kind}${tall ? ' tall' : ''}">${inner}${caption}</figure>`;
   });
   const [hero = '', ...rest] = figures;
 
