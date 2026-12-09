@@ -1,4 +1,4 @@
-// Category filter on the home page. The choice lives in the address (#lighting),
+// Category filter on the Projects page. The choice lives in the address (#lighting),
 // so it survives the back button and can be shared as a link.
 (function () {
   var nav = document.querySelector('.filter');
