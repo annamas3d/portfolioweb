@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relight: Derelict Corridor | Anna Maslenko</title>
+<meta name="description" content="Relit a moody corridor with Lumen, aiming for high contrast without flicker or light leaks. Environment: Derelict Corridor by Quixel Megascans. Interiors are…">
+<link rel="canonical" href="https://annamaslenko.com/projects/relight-derelict-corridor/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Relight: Derelict Corridor">
+<meta property="og:description" content="Relit a moody corridor with Lumen, aiming for high contrast without flicker or light leaks. Environment: Derelict Corridor by Quixel Megascans. Interiors are…">
+<meta property="og:url" content="https://annamaslenko.com/projects/relight-derelict-corridor/">
+<meta property="og:image" content="https://annamaslenko.com/media/relight-derelict-corridor/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/fonts/inter/index.css">
+<link rel="stylesheet" href="/assets/fonts/instrument-serif/index.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/lightbox.js" defer></script>
+</head>
+<body class="project-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="brand">
+<a class="name" href="/">Anna Maslenko</a>
+<p class="role">Real-Time &amp; Cinematic Lighting Artist</p>
+</div>
+<nav class="main-nav" aria-label="Main"><a href="/">Home</a><a href="/projects/" aria-current="page">Projects</a><a href="/resume/">Resume</a><a href="/contact/">Contact</a></nav>
+</header>
+<main id="main">
+<article class="project">
+<div class="hero">
+<figure class="media-item video"><video autoplay muted loop playsinline controls poster="/media/relight-derelict-corridor/01-video-fin-poster.jpg" width="2560" height="1440" src="/media/relight-derelict-corridor/01-video-fin.mp4"></video></figure>
+</div>
+<header class="project-head">
+<h1>Relight: Derelict Corridor</h1>
+<p class="cats">Lighting</p>
+<p class="lead">Relit a moody corridor with Lumen, aiming for high contrast without flicker or light leaks. Environment: Derelict Corridor by Quixel Megascans.</p>
+<div class="breakdown"><p>Interiors are less forgiving than exteriors. Light bounces around a closed space, and Lumen breaks in places you don’t expect. These four things fixed it:</p>
+<ol><li>Hit Lighting instead of Surface Cache. Without a tight game budget, Lumen can trace against real geometry, which gives much more accurate GI and reflections in tight spaces.</li><li>Watertight, thick meshes. Thin walls let rays through, which causes light leaks and ghosting. Thick geometry stops the rays where they should stop.</li><li>Lights next to emissives. Emissive materials are noisy to sample on their own. Adding Rect or Point lights beside them cut most of the flicker.</li><li>Higher quality in the Post Process Volume. I raised Lumen Scene Lighting Quality, Lumen Scene Detail and Final Gather Quality, which calmed the noise in fine detail.</li></ol>
+<p>Part of the Top 1% Lighting Artist program at CG Foundry, mentored by <a href="https://www.artstation.com/karimyasser1" target="_blank" rel="noopener">Karim Yasser</a>.</p></div>
+<ul class="software"><li>Unreal Engine</li><li>DaVinci Resolve</li></ul>
+</header>
+<div class="media">
+<figure class="media-item video"><video playsinline preload="metadata" controls poster="/media/relight-derelict-corridor/02-beforeafter-poster.jpg" width="3840" height="1080" src="/media/relight-derelict-corridor/02-beforeafter.mp4"></video><figcaption>Before / After</figcaption></figure>
+<figure class="media-item image"><a class="zoom" href="/media/relight-derelict-corridor/03-still-full.jpg" data-width="3840" data-height="2160"><picture><source type="image/avif" srcset="/media/relight-derelict-corridor/03-still-1280.avif 1280w, /media/relight-derelict-corridor/03-still-1920.avif 1920w, /media/relight-derelict-corridor/03-still-2560.avif 2560w" sizes="(max-width: 1440px) 100vw, 1440px"><img src="/media/relight-derelict-corridor/03-still-1920.jpg" srcset="/media/relight-derelict-corridor/03-still-1280.jpg 1280w, /media/relight-derelict-corridor/03-still-1920.jpg 1920w, /media/relight-derelict-corridor/03-still-2560.jpg 2560w" sizes="(max-width: 1440px) 100vw, 1440px" width="3840" height="2160" alt="Relight: Derelict Corridor, image 1" loading="lazy" decoding="async"></picture></a></figure>
+<figure class="media-item image"><a class="zoom" href="/media/relight-derelict-corridor/04-still-full.jpg" data-width="3840" data-height="2160"><picture><source type="image/avif" srcset="/media/relight-derelict-corridor/04-still-1280.avif 1280w, /media/relight-derelict-corridor/04-still-1920.avif 1920w, /media/relight-derelict-corridor/04-still-2560.avif 2560w" sizes="(max-width: 1440px) 100vw, 1440px"><img src="/media/relight-derelict-corridor/04-still-1920.jpg" srcset="/media/relight-derelict-corridor/04-still-1280.jpg 1280w, /media/relight-derelict-corridor/04-still-1920.jpg 1920w, /media/relight-derelict-corridor/04-still-2560.jpg 2560w" sizes="(max-width: 1440px) 100vw, 1440px" width="3840" height="2160" alt="Relight: Derelict Corridor, image 2" loading="lazy" decoding="async"></picture></a></figure>
+<figure class="media-item image"><a class="zoom" href="/media/relight-derelict-corridor/05-still-full.jpg" data-width="3840" data-height="2160"><picture><source type="image/avif" srcset="/media/relight-derelict-corridor/05-still-1280.avif 1280w, /media/relight-derelict-corridor/05-still-1920.avif 1920w, /media/relight-derelict-corridor/05-still-2560.avif 2560w" sizes="(max-width: 1440px) 100vw, 1440px"><img src="/media/relight-derelict-corridor/05-still-1920.jpg" srcset="/media/relight-derelict-corridor/05-still-1280.jpg 1280w, /media/relight-derelict-corridor/05-still-1920.jpg 1920w, /media/relight-derelict-corridor/05-still-2560.jpg 2560w" sizes="(max-width: 1440px) 100vw, 1440px" width="3840" height="2160" alt="Relight: Derelict Corridor, image 3" loading="lazy" decoding="async"></picture></a></figure>
+<figure class="media-item image"><a class="zoom" href="/media/relight-derelict-corridor/06-still-full.jpg" data-width="3840" data-height="2160"><picture><source type="image/avif" srcset="/media/relight-derelict-corridor/06-still-1280.avif 1280w, /media/relight-derelict-corridor/06-still-1920.avif 1920w, /media/relight-derelict-corridor/06-still-2560.avif 2560w" sizes="(max-width: 1440px) 100vw, 1440px"><img src="/media/relight-derelict-corridor/06-still-1920.jpg" srcset="/media/relight-derelict-corridor/06-still-1280.jpg 1280w, /media/relight-derelict-corridor/06-still-1920.jpg 1920w, /media/relight-derelict-corridor/06-still-2560.jpg 2560w" sizes="(max-width: 1440px) 100vw, 1440px" width="3840" height="2160" alt="Relight: Derelict Corridor, image 4" loading="lazy" decoding="async"></picture></a></figure>
+</div>
+<nav class="project-nav" aria-label="More projects"><a class="prev" href="/projects/relight-slay-animation/"><span>Previous</span>Relight: Slay Animation</a><a class="all" href="/projects/">All work</a><a class="next" href="/projects/relight-old-west/"><span>Next</span>Relight: Old West</a></nav>
+</article>
+</main>
+<footer class="site-footer">
+<a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#97;&#110;&#110;&#97;&#46;&#109;&#97;&#115;&#108;&#101;&#110;&#107;&#111;&#51;&#100;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#97;&#110;&#110;&#97;&#46;&#109;&#97;&#115;&#108;&#101;&#110;&#107;&#111;&#51;&#100;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a>
+</footer>
+</body>
+</html>
