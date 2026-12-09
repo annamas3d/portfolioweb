@@ -52,7 +52,7 @@ p { text-wrap: pretty; }
 }
 
 /* One column of content, 1440 wide at most, 32px from the edges. */
-.site-header, .home-intro, .filter, .grid, .page, .project, .site-footer {
+.site-header, .filter, .grid, .page, .project, .site-footer {
   max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--pad);
@@ -111,8 +111,6 @@ p { text-wrap: pretty; }
 .main-nav a:hover { color: var(--accent); }
 
 /* Home */
-.home-intro { padding-top: 20px; }
-.intro { margin: 0; max-width: 64ch; color: var(--muted); font-size: 15px; }
 .filter {
   display: flex; gap: 32px;
   padding-top: 64px; padding-bottom: 24px;
@@ -195,11 +193,22 @@ p { text-wrap: pretty; }
 .bio p { margin: 0 0 1em; }
 .bio p:first-child { font-size: 20px; line-height: 1.55; }
 .tags { margin-top: 0; max-width: 80ch; font-size: 14px; color: var(--text); }
+/* Software: logos in the text colour, the name shows on hover; a program without a logo shows its name. */
+.software-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 26px; max-width: 80ch; }
+.software-logos .logo svg { display: block; width: 30px; height: 30px; color: var(--text); }
+.software-logos .logo-name { font-family: var(--mono); font-size: 14px; line-height: 30px; color: var(--text); }
 .experience { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; max-width: 66ch; }
 .experience h3 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.005em; }
 .experience .company { margin: 2px 0 0; }
 .experience .meta { margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
 .experience p:last-child { margin: 0; }
+/* The kinds of work at each job: amber on a faint amber fill (Anna's call). Filled, with no
+   outline, so they don't read as the outlined filter buttons. */
+.job-tags { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.job-tags li {
+  font-family: var(--mono); font-size: 12px; line-height: 1.3; color: var(--accent);
+  background: rgba(232, 162, 59, 0.1); border-radius: 999px; padding: 6px 12px;
+}
 
 /* Contact */
 .contact .lead { margin: 0 0 12px; max-width: 32ch; font-size: 24px; line-height: 1.4; }
