@@ -8,6 +8,7 @@ async function write(ctx, rel, key, render) {
   if (!ctx.isFresh(rel, key)) {
     await mkdir(dirname(ctx.abs(rel)), { recursive: true });
     await render(ctx.abs(rel));
+    ctx.stats.encoded += 1;
   }
   ctx.record(rel, key);
   return `/${rel}`;

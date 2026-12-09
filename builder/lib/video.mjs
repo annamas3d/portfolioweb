@@ -55,6 +55,7 @@ export async function encodeVideo(ctx, { src, relDir, base }) {
       throw new Error(`${src}: the web copy is ${(size / 1048576).toFixed(0)} MB, over the 95 MB limit. Raise "crf" in builder/site.json by 1–2 and build again.`);
     }
     await rename(tmp, out);
+    ctx.stats.encoded += 1;
     const frame = `${poster}.png`;
     await runFfmpeg(['-y', '-hide_banner', '-ss', String(v.posterAt), '-i', out, '-frames:v', '1', frame]);
     // A clip shorter than posterAt yields no frame: fall back to the first one.

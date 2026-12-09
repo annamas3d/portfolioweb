@@ -17,6 +17,7 @@ export async function createContext({ docsDir, cacheFile, site }) {
     docsDir,
     site,
     outputs: new Set(),
+    stats: { encoded: 0 }, // files actually (re)made this build
     abs: (rel) => join(docsDir, ...rel.split('/')),
     isFresh(rel, key) {
       return cache[rel] === key && existsSync(ctx.abs(rel));

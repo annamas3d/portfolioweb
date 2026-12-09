@@ -1,0 +1,47 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { readFile, access, rename } from 'node:fs/promises';
+import { build } from '../builder/build.mjs';
+import { makeDocx, infoParagraphs, makePng, makeVideo, tmpDir } from './helpers.mjs';
+
+const exists = (p) => access(p).then(() => true, () => false);
+
+async function fixture() {
+  const root = await tmpDir();
+  const siteDir = join(root, '_site');
+  await makeDocx(join(root, 'Bio.docx'), [['##Name', 'Anna Maslenko', '##Work Title', 'Real-Time & Cinematic Lighting Artist', '##Professional Summary', 'Bio text.']]);
+  await makeDocx(join(root, '01_Alpha_One', 'Info.docx'), infoParagraphs({ title: 'Alpha One', categories: 'Lighting' }));
+  await makePng(join(root, '01_Alpha_One', 'Content', '00_Thumbnail.png'), 400, 400);
+  await makePng(join(root, '01_Alpha_One', 'Content', '01_Still.png'), 800, 450);
+  await makeDocx(join(root, '02_Beta_Two', 'Info.docx'), infoParagraphs({ title: 'Beta Two', categories: 'Cinematics, Environment Art' }));
+  await makePng(join(root, '02_Beta_Two', 'Content', '00_Thumbnail.png'), 640, 360);
+  await makeVideo(join(root, '02_Beta_Two', 'Content', '01_FinVid.mp4'), 2, { width: 320, height: 180 });
+  return { root, siteDir, docs: join(siteDir, 'docs') };
+}
+
+test('build writes every page, the publishing files and a sitemap; then prunes a deactivated project', async () => {
+  const { root, siteDir, docs } = await fixture();
+  const report = await build({ sourceRoot: root, siteDir, log: () => {} });
+  assert.equal(report.projects, 2);
+  for (const rel of ['index.html', 'about/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/fonts/inter/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid.mp4', 'media/alpha-one/og.jpg']) {
+    assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
+  }
+  assert.equal((await readFile(join(docs, 'CNAME'), 'utf8')).trim(), 'annamaslenko.com');
+  const sitemap = await readFile(join(docs, 'sitemap.xml'), 'utf8');
+  assert.equal((sitemap.match(/<loc>/g) || []).length, 5);
+  const home = await readFile(join(docs, 'index.html'), 'utf8');
+  assert.ok(home.indexOf('Beta Two') < home.indexOf('Alpha One'), 'newest first');
+  const fontCss = await readFile(join(docs, 'assets', 'fonts', 'inter', 'index.css'), 'utf8');
+  for (const m of fontCss.matchAll(/url\(\.\/files\/([^)]+)\)/g)) assert.ok(await exists(join(docs, 'assets', 'fonts', 'inter', 'files', m[1])), `font file ${m[1]}`);
+
+  await rename(join(root, '01_Alpha_One'), join(root, '01_Alpha_One_NotActive'));
+  const second = await build({ sourceRoot: root, siteDir, log: () => {} });
+  assert.equal(second.projects, 1);
+  assert.equal(second.encoded, 0, 'nothing re-encoded for the unchanged project');
+  assert.equal(await exists(join(docs, 'projects', 'alpha-one')), false);
+  assert.equal(await exists(join(docs, 'media', 'alpha-one')), false);
+  assert.ok(second.pruned.includes('projects/alpha-one/index.html'));
+  assert.equal(((await readFile(join(docs, 'sitemap.xml'), 'utf8')).match(/<loc>/g) || []).length, 4);
+  assert.doesNotMatch(await readFile(join(docs, 'index.html'), 'utf8'), /Alpha One/);
+});
