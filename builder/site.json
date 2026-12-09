@@ -1,0 +1,46 @@
+{
+  "domain": "annamaslenko.com",
+  "siteUrl": "https://annamaslenko.com",
+  "email": "anna.maslenko3d@gmail.com",
+  "location": "Prague, Czech Republic",
+  "availability": "Open to full-time roles and long-term freelance, remote or on site.",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/anna-maslenko/",
+    "artstation": "https://www.artstation.com/anna_mas"
+  },
+  "people": {
+    "Karim Yasser": "https://www.artstation.com/karimyasser1"
+  },
+  "categories": [
+    { "id": "cinematics", "label": "Cinematics" },
+    { "id": "lighting", "label": "Lighting" },
+    { "id": "environment-art", "label": "Environment Art" }
+  ],
+  "experience": [
+    {
+      "role": "Unreal Engine Artist",
+      "company": "Punctum Images",
+      "period": "June 2025 – Present",
+      "place": "Prague, CZ",
+      "text": "Sole artist on an automotive brand’s country configurator. 80+ cinematic stills and videos, re-commissioned by the client in 2026."
+    },
+    {
+      "role": "3D Artist",
+      "company": "Precismo",
+      "period": "January 2025 – March 2025",
+      "place": "Prague, CZ",
+      "text": "Ran the 3D-scan-to-web pipeline: retopology, retexturing and a Blender explainer animation."
+    },
+    {
+      "role": "3D Artist",
+      "company": "YORD",
+      "period": "August 2019 – December 2024",
+      "place": "Prague, CZ",
+      "text": "Generalist across the full pipeline for VR, AR and CGI video: environments, lighting, optimisation and MetaHumans. Worked on Cooper’s Clean Air Quest, an Auggie Award winner."
+    }
+  ],
+  "skills": ["Cinematic Lighting", "Cinematic Rendering", "Unreal Engine", "Unity", "3D Modeling", "Environment Design", "Texturing", "Blender", "VR", "AR", "MetaHuman"],
+  "software": ["Unreal Engine", "Blender", "Unity", "DaVinci Resolve", "Substance 3D Painter", "Substance 3D Designer", "ZBrush", "3ds Max", "Maya", "MotionBuilder", "Marvelous Designer", "Photoshop", "After Effects", "Premiere"],
+  "images": { "thumbWidths": [640, 1280, 1920], "stillWidths": [1280, 1920, 2560], "avifQuality": 70, "jpegQuality": 90 },
+  "video": { "maxWidth": 1920, "crf": 16, "preset": "slow", "audioBitrate": "192k", "posterAt": 1 }
+}
