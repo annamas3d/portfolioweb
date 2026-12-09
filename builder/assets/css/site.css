@@ -200,6 +200,12 @@ p { text-wrap: pretty; }
 .experience .company { margin: 2px 0 0; }
 .experience .meta { margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
 .experience p:last-child { margin: 0; }
+/* The kinds of work at each job: charcoal tags, not clickable, so no outline and no amber. */
+.job-tags { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.job-tags li {
+  font-family: var(--mono); font-size: 12px; line-height: 1.3; color: var(--text);
+  background: var(--surface); border-radius: 999px; padding: 6px 12px;
+}
 
 /* Contact */
 .contact .lead { margin: 0 0 12px; max-width: 32ch; font-size: 24px; line-height: 1.4; }

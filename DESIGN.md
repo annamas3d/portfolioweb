@@ -187,3 +187,4 @@ Calls Claude made for the sodium light type and palette (2026-12-09):
 19. Name sizes: up to 60 px on the home page (expanded Bold is much wider than the old serif), 22 px on other pages; 34 px on a 360 px phone so it never wraps.
 
 20. Footer: besides the copyright line Anna asked for, LinkedIn and ArtStation return next to the email, as most portfolio footers have them (this reverses call 14). The copyright line is set in IBM Plex Mono like other metadata.
+21. Resume: each job lists its kinds of work as tags under the company and dates (Anna's list, 2026-12-09), kept in builder/site.json. They are small charcoal tags in IBM Plex Mono with no outline and no amber, because they are not clickable. Her wording kept, with spelling and capitals evened out: "VR/AR Experiences for Businesses", "360 Videos".

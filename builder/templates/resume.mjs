@@ -9,7 +9,7 @@ export function resumePage({ site, bio, ogImage }) {
 <h3>${e(x.role)}</h3>
 <p class="company">${e(x.company)}</p>
 <p class="meta">${e(x.period)} · ${e(x.place)}</p>
-<p>${e(x.text)}</p>
+${x.tags?.length ? `<ul class="job-tags">${x.tags.map((t) => `<li>${e(t)}</li>`).join('')}</ul>\n` : ''}<p>${e(x.text)}</p>
 </li>`).join('\n');
   const body = `<div class="page resume">
 <h1>Resume</h1>

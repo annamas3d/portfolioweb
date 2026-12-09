@@ -22,21 +22,24 @@
       "company": "Punctum Images",
       "period": "June 2025 - Present",
       "place": "Prague, CZ",
-      "text": "Sole artist on an automotive brand’s country configurator. 80+ cinematic stills and videos, re-commissioned by the client in 2026."
+      "text": "Sole artist on an automotive brand’s country configurator. 80+ cinematic stills and videos, re-commissioned by the client in 2026.",
+      "tags": ["Automotive Visualization", "Product Visualization"]
     },
     {
       "role": "3D Artist",
       "company": "Precismo",
       "period": "January 2025 - March 2025",
       "place": "Prague, CZ",
-      "text": "Ran the 3D-scan-to-web pipeline: retopology, retexturing and a Blender explainer animation."
+      "text": "Ran the 3D-scan-to-web pipeline: retopology, retexturing and a Blender explainer animation.",
+      "tags": ["3D Configurator for Web", "3D Scanning and Optimization"]
     },
     {
       "role": "3D Artist",
       "company": "YORD",
       "period": "August 2019 - December 2024",
       "place": "Prague, CZ",
-      "text": "Generalist across the full pipeline for VR, AR and CGI video: environments, lighting, optimisation and MetaHumans. Worked on Cooper’s Clean Air Quest, an Auggie Award winner."
+      "text": "Generalist across the full pipeline for VR, AR and CGI video: environments, lighting, optimisation and MetaHumans. Worked on Cooper’s Clean Air Quest, an Auggie Award winner.",
+      "tags": ["VR/AR Experiences for Businesses", "Interactive Installations", "360 Videos", "AR Filters", "Web Configurators"]
     }
   ],
   "skills": ["Cinematic Lighting", "Cinematic Rendering", "Unreal Engine", "Unity", "3D Modeling", "Environment Design", "Texturing", "Blender", "VR", "AR", "MetaHuman"],

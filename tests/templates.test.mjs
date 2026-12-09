@@ -149,6 +149,18 @@ test('resume: summary, then skills, software and experience', () => {
   assert.match(html, /<li>Marvelous Designer<\/li>/);
 });
 
+test('resume: each job shows its kinds of work as tags under the company', () => {
+  const html = resumePage({ site, bio, ogImage: og });
+  const at = (s) => { const i = html.indexOf(s); assert.ok(i >= 0, `missing ${s}`); return i; };
+  const punctumTags = at('<ul class="job-tags"><li>Automotive Visualization</li><li>Product Visualization</li></ul>');
+  assert.ok(at('Punctum Images') < punctumTags && punctumTags < at('Sole artist on'), 'under the company, before the description');
+  assert.ok(punctumTags < at('Precismo'));
+  at('<ul class="job-tags"><li>3D Configurator for Web</li><li>3D Scanning and Optimization</li></ul>');
+  at('<ul class="job-tags"><li>VR/AR Experiences for Businesses</li><li>Interactive Installations</li><li>360 Videos</li><li>AR Filters</li><li>Web Configurators</li></ul>');
+  const untagged = resumePage({ site: { ...site, experience: [{ ...site.experience[0], tags: undefined }] }, bio, ogImage: og });
+  assert.doesNotMatch(untagged, /job-tags/, 'a job without tags gets no empty list');
+});
+
 test('contact: the email is a mailto link but not plain text in the page', () => {
   const html = contactPage({ site, bio, ogImage: og });
   assert.equal(html.includes(site.email), false);
