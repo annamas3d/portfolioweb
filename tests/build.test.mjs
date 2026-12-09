@@ -34,6 +34,7 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   assert.equal((sitemap.match(/<loc>/g) || []).length, 6);
   const home = await readFile(join(docs, 'index.html'), 'utf8');
   assert.ok(home.indexOf('Beta Two') < home.indexOf('Alpha One'), 'newest first');
+  assert.match(await readFile(join(docs, 'resume', 'index.html'), 'utf8'), /<li class="logo" title="Unreal Engine"><svg /, 'software logos come from builder/logos');
   const thumb = await sharp(join(docs, 'media', 'alpha-one', 'thumb-400.jpg')).metadata();
   assert.deepEqual([thumb.width, thumb.height], [400, 225], 'square thumbnails become 16:9');
   assert.match(await readFile(join(docs, 'assets', 'fonts', 'archivo', 'index.css'), 'utf8'), /font-stretch: 62% 125%/, 'Archivo ships its wide range');

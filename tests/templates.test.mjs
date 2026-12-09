@@ -34,10 +34,11 @@ test('home: filter links in the agreed order', () => {
   assert.match(html, /href="#environment-art"/);
 });
 
-test('home: the availability line sits under the tagline', () => {
+test('home: no availability line (Anna removed it; it stays on Contact)', () => {
   const html = homePage({ site, bio, tiles: [], ogImage: og });
-  assert.match(html, /<p class="intro">Open to full-time roles and long-term freelance, remote or on site\.<\/p>/);
-  assert.ok(html.indexOf('class="intro"') < html.indexOf('class="filter"'));
+  assert.doesNotMatch(html, /Open to full-time roles/);
+  assert.doesNotMatch(html, /class="intro"/);
+  assert.match(contactPage({ site, bio, ogImage: og }), /Open to full-time roles/);
 });
 
 test('home: a tile links to its project, with the title and categories under the image', () => {
@@ -146,7 +147,17 @@ test('resume: summary, then skills, software and experience', () => {
   assert.match(html, /Punctum Images/);
   assert.match(html, /YORD/);
   assert.match(html, /<li>Cinematic Lighting<\/li>/);
-  assert.match(html, /<li>Marvelous Designer<\/li>/);
+  assert.match(html, /<li class="logo-name">Marvelous Designer<\/li>/);
+});
+
+test('resume: software shows as logos where there is one, as its name where there is not', () => {
+  const svg = '<svg role="img" aria-label="Blender" fill="currentColor" viewBox="0 0 24 24"><title>Blender</title><path d="M1 1"/></svg>';
+  const html = resumePage({ site: { ...site, software: ['Blender', 'ZBrush'] }, bio, ogImage: og, logos: { Blender: svg } });
+  const list = html.match(/<section><h2>Software<\/h2><ul class="software-logos">([\s\S]*?)<\/ul><\/section>/);
+  assert.ok(list, 'software list');
+  assert.equal(list[1], `<li class="logo" title="Blender">${svg}</li><li class="logo-name">ZBrush</li>`);
+  const noLogos = resumePage({ site: { ...site, software: ['Blender'] }, bio, ogImage: og });
+  assert.match(noLogos, /<li class="logo-name">Blender<\/li>/, 'works without any logos');
 });
 
 test('resume: each job shows its kinds of work as tags under the company', () => {

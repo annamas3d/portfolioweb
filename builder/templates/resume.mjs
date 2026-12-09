@@ -4,7 +4,12 @@ import { layout } from './layout.mjs';
 
 const tags = (list) => `<ul class="tags">${list.map((s) => `<li>${e(s)}</li>`).join('')}</ul>`;
 
-export function resumePage({ site, bio, ogImage }) {
+// Software as logos (builder/logos/), or as its name where there is no logo yet.
+const software = (list, logos) => `<ul class="software-logos">${list.map((s) => (logos[s]
+  ? `<li class="logo" title="${e(s)}">${logos[s]}</li>`
+  : `<li class="logo-name">${e(s)}</li>`)).join('')}</ul>`;
+
+export function resumePage({ site, bio, ogImage, logos = {} }) {
   const experience = site.experience.map((x) => `<li>
 <h3>${e(x.role)}</h3>
 <p class="company">${e(x.company)}</p>
@@ -15,7 +20,7 @@ ${x.tags?.length ? `<ul class="job-tags">${x.tags.map((t) => `<li>${e(t)}</li>`)
 <h1>Resume</h1>
 <div class="bio">${bio.summaryHtml}</div>
 <section><h2>Skills</h2>${tags(site.skills)}</section>
-<section><h2>Software</h2>${tags(site.software)}</section>
+<section><h2>Software</h2>${software(site.software, logos)}</section>
 <section><h2>Experience</h2><ol class="experience">
 ${experience}
 </ol></section>

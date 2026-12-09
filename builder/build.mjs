@@ -10,6 +10,7 @@ import { createContext } from './lib/context.mjs';
 import { makeImageSet, makeOgImage } from './lib/images.mjs';
 import { encodeVideo } from './lib/video.mjs';
 import { prune } from './lib/prune.mjs';
+import { loadLogos } from './lib/logos.mjs';
 import { fileBase } from './lib/text.mjs';
 import { homePage } from './templates/home.mjs';
 import { projectPage } from './templates/project.mjs';
@@ -86,7 +87,8 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
   const homeOg = built[0]?.og || '/assets/apple-touch-icon.png';
   await put('index.html', homePage({ site, bio, tiles: built, ogImage: homeOg }));
   await put('projects/index.html', projectsPage({ site, bio, tiles: built, ogImage: homeOg }));
-  await put('resume/index.html', resumePage({ site, bio, ogImage: homeOg }));
+  const logos = await loadLogos(join(HERE, 'logos'), site.software);
+  await put('resume/index.html', resumePage({ site, bio, ogImage: homeOg, logos }));
   await put('contact/index.html', contactPage({ site, bio, ogImage: homeOg }));
   await put('404.html', notFoundPage({ site, bio, ogImage: homeOg }));
   for (let i = 0; i < built.length; i++) {

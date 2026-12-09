@@ -15,10 +15,7 @@ export function homePage({ site, bio, tiles, ogImage }) {
     `<a class="tile" href="/projects/${p.slug}/" data-categories="${p.categories.join(' ')}">`
     + picture(thumb, { alt: p.title, sizes, loading: i < 6 ? 'eager' : 'lazy', fetchpriority: i < 3 ? 'high' : undefined })
     + `<span class="tile-title">${e(p.title)}</span><span class="tile-cats">${e(categoryLabels(site, p.categories))}</span></a>`).join('\n');
-  const body = `<div class="home-intro">
-<p class="intro">${e(site.availability)}</p>
-</div>
-<nav class="filter" aria-label="Filter projects">${filter}</nav>
+  const body = `<nav class="filter" aria-label="Filter projects">${filter}</nav>
 <h1 class="visually-hidden">Selected work</h1>
 <div class="grid">
 ${grid}

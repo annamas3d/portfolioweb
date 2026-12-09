@@ -12,7 +12,7 @@ After the first review she asked that it not look exactly like ArtStation. It fo
 
 ## Goals
 
-- Home page: the name "Anna Maslenko" in large, wide Archivo, "Real-Time & Cinematic Lighting Artist" under it, the line "Open to full-time roles and long-term freelance, remote or on site.", category tabs All / Cinematics / Lighting / Environment Art, and a grid of every project, all clickable.
+- Home page: the name "Anna Maslenko" in large, wide Archivo, "Real-Time & Cinematic Lighting Artist" under it, category tabs All / Cinematics / Lighting / Environment Art, and a grid of every project, all clickable.
 - Menu: Home / Projects / Resume / Contact (Anna, 2026-12-09).
 - Projects page: every project as a compact row to scroll through: a 16:9 image on the left; title, categories and the start of the description beside it (Anna chose compact rows, 2026-12-09).
 - One page per project (details below).
@@ -175,7 +175,7 @@ Calls Claude made for the Quiet Cinema restyle (2026-12-09):
 
 11. "BandBox" keeps the capital B from her Info.docx and description; the brief wrote "Bandbox". Only the dash in the title changes to a colon.
 12. On a project page, the first paragraph of the Description is the short description and the rest is the technical breakdown. Videos and images after the first come after the text.
-13. The availability line sits on the home page under the tagline, and stays on the Contact page.
+13. The availability line sits on the home page under the tagline, and stays on the Contact page. (Anna removed it from the home page on 2026-12-09; it is on Contact only.)
 14. The footer drops the "© year" line and the LinkedIn and ArtStation links (they stay on Contact), so it shows the email only, as the brief says.
 15. Thumbnail and share images use the logo-free 16:9 crop.
 
@@ -187,4 +187,5 @@ Calls Claude made for the sodium light type and palette (2026-12-09):
 19. Name sizes: up to 60 px on the home page (expanded Bold is much wider than the old serif), 22 px on other pages; 34 px on a 360 px phone so it never wraps.
 
 20. Footer: besides the copyright line Anna asked for, LinkedIn and ArtStation return next to the email, as most portfolio footers have them (this reverses call 14). The copyright line is set in IBM Plex Mono like other metadata.
-21. Resume: each job lists its kinds of work as tags under the company and dates (Anna's list, 2026-12-09), kept in builder/site.json. They are small charcoal tags in IBM Plex Mono with no outline and no amber, because they are not clickable. Her wording kept, with spelling and capitals evened out: "VR/AR Experiences for Businesses", "360 Videos".
+21. Resume: each job lists its kinds of work as tags under the company and dates (Anna's list, 2026-12-09), kept in builder/site.json. They are small tags in IBM Plex Mono, amber on a faint amber fill at Anna's request; filled with no outline, so they do not look like the outlined filter buttons. Her wording kept, with spelling and capitals evened out: "VR/AR Experiences for Businesses", "360 Videos".
+22. Resume software shows as logos in the text colour, the name on hover and for screen readers (Anna, 2026-12-09). The SVGs live in builder/logos/, named after the program; a program without a file shows its name. Five come from Simple Icons (CC0): Unreal Engine, Blender, Unity, DaVinci Resolve, Maya. The other nine (Adobe, Autodesk, Maxon, Marvelous Designer) are not in Simple Icons and still show as names.
