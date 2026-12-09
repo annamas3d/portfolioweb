@@ -16,7 +16,8 @@ export async function loadLogos(dir, names) {
     try { svg = (await readFile(join(dir, `${logoSlug(name)}.svg`), 'utf8')).trim(); } catch { continue; }
     const open = svg.match(/^<svg\b[^>]*>/);
     if (!open || !svg.endsWith('</svg>')) continue;
-    const inner = svg.slice(open[0].length, -'</svg>'.length).replace(/<title>[\s\S]*?<\/title>/g, '').replace(/\s(fill|style)="[^"]*"/g, '');
+    // Shapes without their own fill take the text colour; shades and cut-outs drawn in the file stay.
+    const inner = svg.slice(open[0].length, -'</svg>'.length).replace(/<title>[\s\S]*?<\/title>/g, '');
     const viewBox = (open[0].match(/viewBox="([^"]*)"/) || [, '0 0 24 24'])[1];
     logos[name] = `<svg role="img" aria-label="${e(name)}" viewBox="${e(viewBox)}" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><title>${e(name)}</title>${inner}</svg>`;
   }

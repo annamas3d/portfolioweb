@@ -25,6 +25,15 @@ test('loadLogos: an SVG per software that has one, coloured by the page and name
   assert.match(svg, /<path d="M1 1h2"\/>/);
 });
 
+test('loadLogos: shades and cut-outs drawn inside a logo are kept', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'logos-'));
+  await writeFile(join(dir, 'zbrush.svg'), '<svg viewBox="0 0 99 111"><defs><mask id="m-zbrush"><rect width="99" height="111" fill="#fff"/><path fill="#000" d="M2 2"/></mask></defs><path mask="url(#m-zbrush)" fill="#c0bdb7" d="M1 1"/></svg>');
+  const svg = (await loadLogos(dir, ['ZBrush'])).ZBrush;
+  assert.match(svg, /viewBox="0 0 99 111"/);
+  assert.match(svg, /<rect width="99" height="111" fill="#fff"\/>/);
+  assert.match(svg, /<path mask="url\(#m-zbrush\)" fill="#c0bdb7" d="M1 1"\/>/);
+});
+
 test('loadLogos: no logos folder means no logos, not a failed build', async () => {
   assert.deepEqual(await loadLogos(join(tmpdir(), 'no-such-logos-folder'), ['Blender']), {});
 });

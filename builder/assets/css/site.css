@@ -194,7 +194,7 @@ p { text-wrap: pretty; }
 .bio p:first-child { font-size: 20px; line-height: 1.55; }
 .tags { margin-top: 0; max-width: 80ch; font-size: 14px; color: var(--text); }
 /* Software: logos in the text colour, the name shows on hover; a program without a logo shows its name. */
-.software-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; max-width: 80ch; }
+.software-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 26px; max-width: 80ch; }
 .software-logos .logo svg { display: block; width: 30px; height: 30px; color: var(--text); }
 .software-logos .logo-name { font-family: var(--mono); font-size: 14px; line-height: 30px; color: var(--text); }
 .experience { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; max-width: 66ch; }
