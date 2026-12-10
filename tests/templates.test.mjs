@@ -228,6 +228,12 @@ test('resume: skills and software as Anna set them on 2026-12-10', () => {
   assert.deepEqual(site.software, ['Unreal Engine', 'Blender', 'Unity', 'DaVinci Resolve', 'Substance 3D Painter', 'ZBrush', '3ds Max', 'Photoshop', 'After Effects', 'Premiere']);
 });
 
+test('resume: Punctum Images ended in November 2026, so no job says Present (Anna, 2026-12-10)', () => {
+  const html = resumePage({ site, bio, ogImage: og });
+  assert.match(html, /<p class="company">Punctum Images<\/p>\n<p class="meta">June 2025 - November 2026 · Prague, CZ<\/p>/);
+  assert.doesNotMatch(html, /Present/);
+});
+
 test('resume: software shows as logos where there is one, as its name where there is not', () => {
   const svg = '<svg role="img" aria-label="Blender" fill="currentColor" viewBox="0 0 24 24"><title>Blender</title><path d="M1 1"/></svg>';
   const html = resumePage({ site: { ...site, software: ['Blender', 'ZBrush'] }, bio, ogImage: og, logos: { Blender: svg } });
