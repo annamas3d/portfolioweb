@@ -22,10 +22,14 @@ export function encodeEntities(s) {
   return [...s].map((c) => `&#${c.codePointAt(0)};`).join('');
 }
 
-export function layout({ site, bio, title, description, path, ogImage, active, body, scripts = [], bodyClass = '' }) {
+/** Structured data for search engines, safe inside a script tag. */
+const jsonLdTag = (data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n`;
+
+export function layout({ site, bio, title, description, path, ogImage, active, body, scripts = [], bodyClass = '', jsonLd = null }) {
   const fullTitle = path === '/' ? `${bio.name} | ${bio.title}` : `${title} | ${bio.name}`;
   const url = `${site.siteUrl}${path}`;
-  const desc = description || bio.summaryText;
+  // The short line search results show (site.json "description"); a project uses its own summary.
+  const desc = description || site.description || bio.summaryText;
   const nav = NAV.map((n) => `<a href="${n.href}"${n.key === active ? ' aria-current="page"' : ''}>${n.label}</a>`).join('');
   return `<!doctype html>
 <html lang="en">
@@ -52,7 +56,7 @@ export function layout({ site, bio, title, description, path, ogImage, active, b
 <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono/index.css">
 <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono-700/index.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+${jsonLd ? jsonLdTag(jsonLd) : ''}${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>

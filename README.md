@@ -36,7 +36,7 @@ Add `_NotActive` to the end of its folder name, for example `03_Korek_FutureCity
 ## Changing other text
 
 - Name, title and bio: **Bio.docx** next to `_site`.
-- Email, LinkedIn, ArtStation, the availability line, experience, skills and software: `builder/site.json`. Edit it carefully in a text editor (keep the quotes and commas), or ask Claude to change it.
+- Email, LinkedIn, ArtStation, the availability line, the short description search results show (`description`), experience, skills and software: `builder/site.json`. Edit it carefully in a text editor (keep the quotes and commas), or ask Claude to change it.
 
 ## Limits
 

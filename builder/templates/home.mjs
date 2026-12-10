@@ -16,6 +16,26 @@ function media(clip, thumb, i) {
   return picture(clip?.set || thumb, { alt: '', sizes: '100vw', loading: i ? 'lazy' : 'eager', fetchpriority: i ? undefined : 'high' });
 }
 
+// Who she is, for search engines: helps Google tie the site, her name and her profiles to one
+// person. The email stays out, as everywhere else it is hidden from scrapers.
+function personData(site, bio) {
+  const home = `${site.siteUrl}/`;
+  const [locality, country] = site.location.split(',').map((s) => s.trim());
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'WebSite', '@id': `${home}#website`, url: home, name: bio.name, inLanguage: 'en' },
+      {
+        '@type': 'Person', '@id': `${home}#person`, name: bio.name, jobTitle: bio.title, url: home,
+        description: site.description,
+        address: { '@type': 'PostalAddress', addressLocality: locality, addressCountry: country },
+        sameAs: [site.links.linkedin, site.links.artstation],
+        knowsAbout: site.skills,
+      },
+    ],
+  };
+}
+
 export function homePage({ site, bio, tiles, ogImage }) {
   const first = tiles[0].project;
   const layers = tiles.map(({ project: p, thumb, clip }, i) =>
@@ -23,7 +43,7 @@ export function homePage({ site, bio, tiles, ogImage }) {
     + `${media(clip, thumb, i)}</div>`).join('\n');
   const numbers = tiles.map(({ project: p }, i) =>
     `<button type="button" aria-label="Show ${e(p.title)}"${i ? '' : ' aria-current="true"'}>${two(i + 1)}</button>`).join('');
-  const body = `<h1 class="visually-hidden">Selected work</h1>
+  const body = `<h1 class="visually-hidden">${e(bio.name)}, ${e(bio.title)}</h1>
 <section class="stage" aria-label="Selected work, one project at a time">
 <a class="stage-frame" href="/projects/${first.slug}/" tabindex="-1" aria-hidden="true">
 ${layers}
@@ -38,5 +58,5 @@ ${layers}
 </div>
 </div>
 </section>`;
-  return layout({ site, bio, title: 'Home', path: '/', ogImage, active: 'home', body, scripts: ['/assets/js/stage.js'], bodyClass: 'stage-home' });
+  return layout({ site, bio, title: 'Home', path: '/', ogImage, active: 'home', body, scripts: ['/assets/js/stage.js'], bodyClass: 'stage-home', jsonLd: personData(site, bio) });
 }

@@ -43,7 +43,7 @@ test('home: one project at a time, newest first, the first one showing', () => {
   assert.match(html, /<a class="stage-title" href="\/projects\/p-8\/">Project 8<\/a>/);
   assert.match(html, /<span class="stage-cats">Cinematics · Lighting<\/span>/);
   assert.match(html, /<script src="\/assets\/js\/stage\.js" defer><\/script>/);
-  assert.match(html, /<h1 class="visually-hidden">Selected work<\/h1>/);
+  assert.match(html, /<h1 class="visually-hidden">Anna Maslenko, Real-Time &amp; Cinematic Lighting Artist<\/h1>/, 'her name is the main heading, for search engines');
   assert.doesNotMatch(html, /filter\.js|class="filter"|class="tile"/, 'the grid and filters live on Projects now');
 });
 
@@ -60,6 +60,42 @@ test('home: All projects sits right after Pause, next to the numbers (Anna, 2026
   assert.ok(controls, 'controls block');
   assert.match(controls[0], /Pause<\/button>\n<a class="all-link" href="\/projects\/">All projects<\/a>/);
   assert.doesNotMatch(html, /stage-end/, 'no separate link under the screen');
+});
+
+test('home: tells search engines who she is: name, title, Prague and her profiles, without the email (2026-12-11)', () => {
+  const html = homePage({ site, bio, tiles: [reelTile(1)], ogImage: og });
+  const blocks = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g);
+  assert.equal(blocks.length, 1);
+  const data = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const person = data['@graph'].find((x) => x['@type'] === 'Person');
+  const website = data['@graph'].find((x) => x['@type'] === 'WebSite');
+  assert.equal(data['@context'], 'https://schema.org');
+  assert.equal(person.name, 'Anna Maslenko');
+  assert.equal(person.jobTitle, 'Real-Time & Cinematic Lighting Artist');
+  assert.equal(person.url, 'https://annamaslenko.com/');
+  assert.deepEqual(person.address, { '@type': 'PostalAddress', addressLocality: 'Prague', addressCountry: 'Czech Republic' });
+  assert.deepEqual(person.sameAs, [site.links.linkedin, site.links.artstation]);
+  assert.equal(person.description, site.description);
+  assert.deepEqual(website, { '@type': 'WebSite', '@id': 'https://annamaslenko.com/#website', url: 'https://annamaslenko.com/', name: 'Anna Maslenko', inLanguage: 'en' });
+  assert.ok(!JSON.stringify(data).includes(site.email), 'the email stays out of it, as elsewhere it is hidden from scrapers');
+  assert.doesNotMatch(resumePage({ site, bio, ogImage: og }), /ld\+json/, 'only on the home page');
+});
+
+test('home: the name data cannot break out of its script tag', () => {
+  const html = homePage({ site, bio: { ...bio, name: 'A</script><b>x' }, tiles: [reelTile(1)], ogImage: og });
+  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
+  assert.equal(JSON.parse(block)['@graph'][1].name, 'A</script><b>x');
+});
+
+test('layout: pages without their own description use the short site description (2026-12-11)', () => {
+  assert.ok(site.description.length <= 160, `${site.description.length} characters`);
+  assert.doesNotMatch(site.description, /[–—]/);
+  const desc = (html) => decode(html.match(/<meta name="description" content="([^"]*)">/)[1]).replace(/&amp;/g, '&');
+  for (const page of [homePage({ site, bio, tiles: [reelTile(1)], ogImage: og }), resumePage({ site, bio, ogImage: og }), contactPage({ site, bio, ogImage: og }), projectsPage({ site, bio, tiles: [tile(1)], ogImage: og })]) {
+    assert.equal(desc(page), site.description);
+  }
+  const p = projectPage({ site, bio, project: project(3, { summary: 'Own summary.' }), assets: [{ kind: 'image', set: set('p', 'x', 100, 100), caption: null }], prev: null, next: null, ogImage: og });
+  assert.equal(desc(p), 'Own summary.', 'a project keeps its own');
 });
 
 test('home: a clip with black bars baked in carries the shape of its picture', () => {
