@@ -35,7 +35,7 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   const home = await readFile(join(docs, 'index.html'), 'utf8');
   assert.ok(home.indexOf('Beta Two') < home.indexOf('Alpha One'), 'newest first');
   assert.match(home, /data-src="\/media\/beta-two\/home-1080\.mp4" data-src-small="\/media\/beta-two\/home-720\.mp4"/, 'the home page plays a short clip of each video project');
-  assert.match(home, /data-href="\/projects\/alpha-one\/"[^>]*><picture>/, 'and the thumbnail of a project without video');
+  assert.match(home, /data-href="\/projects\/alpha-one\/"[^>]*><picture><source type="image\/avif" srcset="\/media\/alpha-one\/01-still-/, 'and the first still of a project without video');
   for (const rel of ['media/beta-two/home-1080.mp4', 'media/beta-two/home-720.mp4', 'media/beta-two/home-poster.jpg', 'assets/js/stage.js']) {
     assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
   }

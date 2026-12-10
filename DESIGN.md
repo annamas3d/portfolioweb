@@ -69,7 +69,7 @@ _WEBSITE/
   - A normal Word hyperlink becomes a link. The existing form (a URL ending in `|` right after "Karim Yasser") becomes a link on his name. It's applied to every mention, including Slay Animation, which has no URL.
 - **Site-wide details** that aren't in the folders (email, LinkedIn and ArtStation URLs, domain) live in one small settings file, `builder/site.json`. `Bio.docx` provides the name, title and bio.
 - **Media** (`Content/`):
-  - The file with "Thumbnail" in its name is the grid tile. It doesn't appear on the project page unless it's the project's only image, as with Dark Ruins.
+  - The file with "Thumbnail" in its name is the grid tile. It doesn't appear on the project page unless it's the project's only image.
   - Everything else appears in filename order.
   - Captions come from file names: "Breakdown" from `BreakDown`/`BreakdownVid`, and "Before / After" from `BeforeAfter`. Final videos and stills get no caption.
 - **Web address:** taken from the folder name, e.g. `annamaslenko.com/projects/relight-old-west/`.
@@ -79,7 +79,7 @@ _WEBSITE/
 - One screen: the header, then the current project's clip filling the screen edge to edge, then its title in wide Archivo with the categories in IBM Plex Mono under it. Nothing is laid over the render: no scrim, gradient or panel.
 - Each clip plays 8 seconds (a still 6), then fades over 0.9 s into the next project's. Newest project first; after the last it starts again.
 - Numbered buttons 01 to 07 at the right jump to a project; the current number fills a thin amber line while its clip plays. A Pause button stops it, and "All projects →" right after it goes to the Projects page. On phones and portrait tablets there is no room beside the numbers, so the link takes its own line under them.
-- The clips are made by the build: a 9 second part of one video per project, silent, cut to 16:9, in 1080p and 720p (phones get the 720p one), with the first frame as the poster. Which video and which part is set in builder/site.json under "reel"; a project with no setting plays the start of its first finished video, and a project with no video (Dark Ruins) shows its thumbnail.
+- The clips are made by the build: a 9 second part of one video per project, silent, cut to 16:9, in 1080p and 720p (phones get the 720p one), with the first frame as the poster. Which video and which part is set in builder/site.json under "reel"; a project with no setting plays the start of its first finished video, and a project with no video (Dark Ruins) shows its first still, full screen (Anna, 2026-12-10); the thumbnail only if it is the only image.
 - Slay has black bars baked into its video around a 2.39:1 picture; the page zooms that clip just enough to hide them.
 - On phones and portrait tablets the clip shows its whole 16:9 frame with the title, numbers and Pause under it.
 - Visitors who ask their system for reduced motion get the still first frames and nothing plays until they press Play. A hidden browser tab stops the clip.
@@ -172,7 +172,7 @@ Exact spacing and type sizes within the brief; the encoder settings that come ou
 1. Category for each project (list above).
 2. Newest-first order based on folder number.
 3. The first video on a project page autoplays muted and loops.
-4. Thumbnails don't repeat on their own project page, except Dark Ruins.
+4. Thumbnails don't repeat on their own project page (Dark Ruins was the exception until its stills arrived, 2026-12-10).
 5. Videos at 1920 px wide unless the quality check shows they need more.
 6. Inter typeface, no analytics.
 7. The Old West before/after image stays side by side, with no slider.

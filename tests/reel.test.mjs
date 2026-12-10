@@ -35,8 +35,12 @@ test('reel: with only a breakdown video, that video', () => {
   assert.equal(reelChoice(site(), project(['01_Still.png', '02_BreakDown.mp4'])).src, 'C:/work/08_X/Content/02_BreakDown.mp4');
 });
 
-test('reel: a project without video shows its thumbnail', () => {
-  assert.deepEqual(reelChoice(site(), project(['Thumbnail_Week1.png'])), { kind: 'image', warning: null });
+test('reel: a project without video shows its first still (Anna, 2026-12-10)', () => {
+  assert.deepEqual(reelChoice(site(), project(['01_Still.png', '02_Still.png'])), { kind: 'image', src: 'C:/work/08_X/Content/01_Still.png', warning: null });
+});
+
+test('reel: a project whose only image is its thumbnail shows the thumbnail', () => {
+  assert.deepEqual(reelChoice(site(), project(['Thumbnail_Week1.png'])), { kind: 'image', src: null, warning: null });
 });
 
 test('reel: a chosen video that is gone falls back to the first video and says so', () => {

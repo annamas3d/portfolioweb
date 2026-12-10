@@ -13,7 +13,7 @@ function media(clip, thumb, i) {
     const content = clip.content ? ` data-content="${clip.content}"` : '';
     return `<video muted playsinline preload="none" poster="${clip.poster}" data-src="${bySize[0].url}"${small}${content}></video>`;
   }
-  return picture(thumb, { alt: '', sizes: '100vw', loading: i ? 'lazy' : 'eager', fetchpriority: i ? undefined : 'high' });
+  return picture(clip?.set || thumb, { alt: '', sizes: '100vw', loading: i ? 'lazy' : 'eager', fetchpriority: i ? undefined : 'high' });
 }
 
 export function homePage({ site, bio, tiles, ogImage }) {

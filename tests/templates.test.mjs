@@ -67,6 +67,14 @@ test('home: a clip with black bars baked in carries the shape of its picture', (
   assert.match(html, /data-src-small="\/media\/p-1\/home-720\.mp4" data-content="2\.39"><\/video>/);
 });
 
+test('home: a project without video shows its still full screen, not the thumbnail', () => {
+  const html = homePage({ site, bio, tiles: [reelTile(4, { kind: 'image', set: set('p-4', '01-still', 3840, 2160) })], ogImage: og });
+  const layer = html.match(/<div class="layer on"[\s\S]*?<\/div>/)[0];
+  assert.match(layer, /srcset="\/media\/p-4\/01-still-640\.avif 640w, \/media\/p-4\/01-still-1280\.avif 1280w" sizes="100vw"/);
+  assert.match(layer, /width="3840" height="2160"/);
+  assert.doesNotMatch(layer, /thumb-/);
+});
+
 test('home: the first still loads at once, the others lazily', () => {
   const imgs = homePage({ site, bio, tiles: [reelTile(3, { kind: 'image' }), reelTile(2, { kind: 'image' })], ogImage: og }).match(/<img [^>]*>/g);
   assert.match(imgs[0], /loading="eager"[^>]*fetchpriority="high"/);

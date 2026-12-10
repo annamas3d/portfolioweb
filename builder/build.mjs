@@ -82,11 +82,13 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
         assets.push({ kind: 'image', set: await makeImageSet(ctx, { src: m.src, relDir, base, widths: site.images.stillWidths, full: true }), caption: m.caption });
       }
     }
-    // The home page clip: a short, silent part of one video, or the thumbnail.
+    // The home page clip: a short, silent part of one video, or a still (its page-width versions).
     const choice = reelChoice(site, p);
     if (choice.warning) warnings.push(choice.warning);
     let clip = { kind: 'image' };
-    if (choice.kind === 'video') {
+    if (choice.kind === 'image' && choice.src) {
+      clip = { kind: 'image', set: assets[p.media.findIndex((m) => m.src === choice.src)].set };
+    } else if (choice.kind === 'video') {
       log(`  home clip from ${basename(choice.src)}`);
       clip = { kind: 'video', content: choice.content, ...await encodeClip(ctx, { src: choice.src, relDir, start: choice.start, seconds: choice.seconds }) };
     }
