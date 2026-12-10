@@ -59,7 +59,7 @@ p { text-wrap: pretty; }
 }
 
 /* Names: Archivo, expanded. Your name, page headings, project titles. */
-.brand .name, .page h1, .page-head h1, .project-head h1, .tile-title, .stage-title, .project-nav .prev, .project-nav .next {
+.brand .name, .page h1, .page-head h1, .project-info h1, .tile-title, .stage-title, .project-nav .prev, .project-nav .next {
   font-family: var(--display);
   font-stretch: 125%;
   font-weight: 600;
@@ -140,8 +140,9 @@ p { text-wrap: pretty; }
 .stage-index button[aria-current] { color: var(--text); }
 .stage-index button[aria-current]::after { opacity: 1; }
 .stage-index button:hover, .stage-pause:hover, .all-link:hover { color: var(--accent); }
-.stage-pause { padding: 6px 0; }
-.stage-end { max-width: var(--max); margin-inline: auto; padding: 72px var(--pad) 0; }
+.stage-pause, .all-link { padding: 6px 0; }
+/* All projects sits with the numbers and Pause (Anna, 2026-12-10). */
+.all-link { white-space: nowrap; }
 .all-link::after { content: ' \2192'; }
 
 /* Projects: hashtag filters in rounded pills, bold mono, over the 16:9 grid. */
@@ -175,19 +176,27 @@ p { text-wrap: pretty; }
 .resume h2 { margin: 72px 0 20px; }
 .resume section:first-of-type h2 { margin-top: 64px; }
 
-/* Project page */
-.project { padding-top: 8px; }
-.hero { margin-bottom: 56px; }
+/* Project page: the visuals in one unbroken column, the text beside them (Anna, 2026-12-10).
+   Up to 1920 wide, wider than the other pages, so the work stays large on big screens. The text
+   stays in view while the visuals scroll when it fits on the screen (project.js adds .stick). */
+.project { max-width: 1920px; padding-top: 8px; }
+.project-body {
+  display: grid; grid-template-columns: minmax(0, 1fr) clamp(300px, 24vw, 420px); grid-template-rows: auto 1fr;
+  column-gap: 56px; row-gap: var(--gap);
+}
+.hero { grid-column: 1; grid-row: 1; }
+.project .media { grid-column: 1; grid-row: 2; align-self: start; display: grid; gap: var(--gap); }
+.project-info { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+.project-info.stick { position: sticky; top: 32px; }
 .media-item { margin: 0; }
 .media-item video, .media-item img { width: 100%; background: var(--surface); }
-.media-item.tall video { width: auto; max-width: 100%; max-height: 80svh; }
+.media-item.tall video { width: auto; max-width: 100%; max-height: 80svh; margin-inline: auto; }
 .zoom { display: block; cursor: zoom-in; }
-.media-item figcaption { padding-top: 12px; font-size: 12px; }
-.project-head { max-width: 760px; }
-.project-head h1 { margin: 0; font-size: clamp(30px, 3.2vw, 44px); line-height: 1.1; }
-.project-head .cats { margin: 16px 0 0; }
-.lead { margin: 32px 0 0; font-size: 20px; line-height: 1.55; letter-spacing: -0.005em; }
-.breakdown { margin-top: 28px; }
+.media-item figcaption { padding: 10px 0 16px; font-size: 12px; }
+.project-info h1 { margin: 0; font-size: clamp(24px, 1.9vw, 32px); line-height: 1.15; }
+.project-info .cats { margin: 12px 0 0; }
+.lead { margin: 28px 0 0; font-size: 18px; line-height: 1.55; letter-spacing: -0.005em; }
+.breakdown { margin-top: 24px; font-size: 15px; }
 .breakdown p, .breakdown ol, .breakdown ul { margin: 0 0 1.1em; }
 .breakdown h3 { margin: 2em 0 0.6em; font-size: 16px; font-weight: 600; }
 .breakdown strong, .lead strong { font-weight: 600; }
@@ -196,12 +205,13 @@ p { text-wrap: pretty; }
 .breakdown li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
 .lead a, .breakdown a, .bio a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
-/* Software and skills: one mono line, "Unreal Engine · DaVinci Resolve". */
-.software, .tags { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 2px; }
+/* Resume skills: one mono line, "Real-time Lighting · Art Direction". */
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; row-gap: 2px; }
 /* The dot ends each item, so a wrapped line never starts with one. */
-.software li:not(:last-child)::after, .tags li:not(:last-child)::after { content: '·'; content: '·' / ''; margin: 0 0.6em; color: var(--muted); }
+.tags li:not(:last-child)::after { content: '·'; content: '·' / ''; margin: 0 0.6em; color: var(--muted); }
+/* Software on a project: amber tags, one per program, like the kinds of work on the Resume (Anna, 2026-12-10). */
+.software { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 
-.project .media { display: grid; gap: 32px; margin-top: 80px; }
 .project-nav {
   margin-top: 96px; padding-bottom: 32px;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 24px;
@@ -216,7 +226,7 @@ p { text-wrap: pretty; }
 .bio { max-width: 66ch; }
 .bio p { margin: 0 0 1em; }
 .bio p:first-child { font-size: 20px; line-height: 1.55; }
-.tags { margin-top: 0; max-width: 80ch; font-size: 14px; color: var(--text); }
+.tags { max-width: 80ch; font-size: 14px; color: var(--text); }
 /* Software: logos in the text colour, the name shows on hover; a program without a logo shows its name. */
 .software-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 26px; max-width: 80ch; }
 .software-logos .logo svg { display: block; width: 30px; height: 30px; color: var(--text); }
@@ -229,7 +239,7 @@ p { text-wrap: pretty; }
 /* The kinds of work at each job: amber on a faint amber fill (Anna's call). Filled, with no
    outline, so they don't read as the outlined filter buttons. */
 .job-tags { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.job-tags li {
+.job-tags li, .software li {
   font-family: var(--mono); font-size: 12px; line-height: 1.3; color: var(--accent);
   background: rgba(232, 162, 59, 0.1); border-radius: 999px; padding: 6px 12px;
 }
@@ -275,9 +285,16 @@ p { text-wrap: pretty; }
 .lb-count { position: fixed; bottom: 18px; left: 50%; translate: -50% 0; margin: 0; font-variant-numeric: tabular-nums; }
 .lightbox.single .lb-prev, .lightbox.single .lb-next, .lightbox.single .lb-count { display: none; }
 
-/* Tablet: two columns */
+/* Tablet: two columns of tiles; a project's text comes after its first visual. */
 @media (max-width: 1024px) {
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-body { display: block; }
+  .hero { margin-bottom: 48px; }
+  .project-info, .project-info.stick { position: static; max-width: 760px; }
+  .project-info h1 { font-size: 30px; }
+  .lead { font-size: 20px; }
+  .breakdown { font-size: 16px; }
+  .project .media { display: grid; gap: var(--gap); margin-top: 64px; }
 }
 
 /* Phones and portrait tablets: the home clip shows its whole wide frame, caption and numbers under it. */
@@ -285,12 +302,13 @@ p { text-wrap: pretty; }
   .stage { height: auto; min-height: 0; }
   .stage-frame { flex: none; aspect-ratio: 16 / 9; }
   .stage-caption { grid-template-columns: minmax(0, 1fr); padding: 16px var(--pad) 0; }
-  .stage-controls { grid-column: 1; grid-row: auto; margin-top: 20px; justify-content: space-between; gap: 12px; }
+  .stage-controls { grid-column: 1; grid-row: auto; margin-top: 20px; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
   .stage-index { gap: 0; margin-left: -7px; flex-wrap: wrap; }
   .stage-index button { padding: 12px 7px; }
   .stage-index button::after { bottom: 4px; }
   .stage-pause { padding: 12px 0; }
-  .stage-end { padding-top: 40px; }
+  /* No room beside the numbers here, so All projects takes its own line. */
+  .all-link { flex-basis: 100%; margin-top: 20px; padding: 12px 0; }
 }
 
 /* Phone: one column */
@@ -306,10 +324,11 @@ p { text-wrap: pretty; }
   .page { padding-top: 24px; }
   .page h1 { font-size: 28px; margin-bottom: 36px; }
   .project { padding-inline: 0; }
-  .project-head, .project-nav, .media-item figcaption { padding-inline: var(--pad); }
+  .project-info, .project-nav, .media-item figcaption { padding-inline: var(--pad); }
   .hero { margin-bottom: 40px; }
+  .project-info h1 { font-size: 26px; }
   .lead { font-size: 18px; }
-  .project .media { margin-top: 56px; gap: 20px; }
+  .project .media { margin-top: 56px; }
   .project-nav { grid-template-columns: 1fr 1fr; margin-top: 72px; }
   .project-nav .prev, .project-nav .next { font-size: 17px; }
   .project-nav .all { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
