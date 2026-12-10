@@ -43,6 +43,18 @@ test('reel: a project whose only image is its thumbnail shows the thumbnail', ()
   assert.deepEqual(reelChoice(site(), project(['Thumbnail_Week1.png'])), { kind: 'image', src: null, warning: null });
 });
 
+test('reel: a chosen still instead of the video (Anna, 2026-12-10, Old West)', () => {
+  const c = reelChoice(site({ x: { still: '01-still.png' } }), project(['01_Still.png', '02_BreakDown.mp4']));
+  assert.deepEqual(c, { kind: 'image', src: 'C:/work/08_X/Content/01_Still.png', warning: null });
+});
+
+test('reel: a chosen still that is gone falls back to the video and says so', () => {
+  const c = reelChoice(site({ x: { still: 'old_still.png' } }), project(['01_Still.png', '02_BreakDown.mp4']));
+  assert.equal(c.kind, 'video');
+  assert.equal(c.src, 'C:/work/08_X/Content/02_BreakDown.mp4');
+  assert.match(c.warning, /08_X: the home page still "old_still\.png".*not in Content/);
+});
+
 test('reel: a chosen video that is gone falls back to the first video and says so', () => {
   const c = reelChoice(site({ x: { video: 'old_name.mp4', start: 3 } }), project(['01_FinVid.mp4']));
   assert.equal(c.src, 'C:/work/08_X/Content/01_FinVid.mp4');

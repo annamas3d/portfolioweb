@@ -24,7 +24,7 @@ Inside it:
   - One file with `Thumbnail` in its name is the tile on the Projects page. It's cropped to 16:9. Square thumbnails keep their upper part and lose the bottom third, where the Unreal logo sits on the current ones.
   - Everything else shows on the project page in file name order, so number them: `01_FinVid.mp4`, `02_BeforeAfter.mp4`, `03_Still.png`.
   - The first video plays by itself, muted, and loops.
-  - The home page plays a short part of the project's first finished video (not a breakdown or before/after). To pick a different video or moment, ask Claude: it is set in `builder/site.json` under `reel`. A project with no video shows its first still there (its thumbnail only if it has no other image).
+  - The home page plays a short part of the project's first finished video (not a breakdown or before/after). To pick a different video or moment, or a still instead (as for Old West), ask Claude: it is set in `builder/site.json` under `reel`. A project with no video shows its first still there (its thumbnail only if it has no other image).
   - Names with `BeforeAfter` get the caption "Before / After"; names with `Breakdown` get "Breakdown".
 
 Then run build.bat and preview.bat.
