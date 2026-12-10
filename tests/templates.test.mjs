@@ -205,6 +205,13 @@ test('layout: menu, titles, canonical, fonts self-hosted, footer with copyright,
   }
 });
 
+test('contact: the email is anna@annamaslenko.com, on the Contact page and in the footer (Anna, 2026-12-10)', () => {
+  assert.equal(site.email, 'anna@annamaslenko.com');
+  const contact = decode(contactPage({ site, bio, ogImage: og }));
+  assert.equal((contact.match(/<a href="mailto:anna@annamaslenko\.com">anna@annamaslenko\.com<\/a>/g) || []).length, 2, 'contact list and footer');
+  assert.doesNotMatch(contact, /maslenko3d|gmail/);
+});
+
 test('resume: summary, then skills, software and experience', () => {
   const html = resumePage({ site, bio, ogImage: og });
   const at = (s) => { const i = html.indexOf(s); assert.ok(i >= 0, `missing ${s}`); return i; };

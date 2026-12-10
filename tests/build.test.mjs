@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { readFile, access, rename } from 'node:fs/promises';
+import { readFile, readdir, access, rename } from 'node:fs/promises';
 import sharp from 'sharp';
 import { build } from '../builder/build.mjs';
 import { makeDocx, infoParagraphs, makePng, makeVideo, tmpDir } from './helpers.mjs';
@@ -29,6 +29,13 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
     assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
   }
   assert.equal(await exists(join(docs, 'about', 'index.html')), false, 'About became Resume');
+  const pages = (await readdir(docs, { recursive: true })).filter((f) => f.endsWith('.html'));
+  assert.ok(pages.length >= 7);
+  for (const rel of pages) {
+    const html = (await readFile(join(docs, rel), 'utf8')).replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n));
+    assert.doesNotMatch(html, /maslenko3d|gmail/, `${rel} still has the old email`);
+    assert.match(html, /href="mailto:anna@annamaslenko\.com">anna@annamaslenko\.com</, `${rel} footer email`);
+  }
   assert.equal((await readFile(join(docs, 'CNAME'), 'utf8')).trim(), 'annamaslenko.com');
   const sitemap = await readFile(join(docs, 'sitemap.xml'), 'utf8');
   assert.equal((sitemap.match(/<loc>/g) || []).length, 6);

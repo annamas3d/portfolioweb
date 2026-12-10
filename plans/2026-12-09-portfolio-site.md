@@ -126,7 +126,7 @@
   - `readBio(bioPath: string, site: Site): Promise<Bio>`. A `Bio` is `{ name, title, summaryHtml, summaryText }`, from sections `name`, `work title` and `professional summary`.
   - `loadSite(): Promise<Site>` reads `builder/site.json`.
 - `builder/site.json` holds exactly:
-  - `domain: "annamaslenko.com"`, `siteUrl: "https://annamaslenko.com"`, `email: "anna.maslenko3d@gmail.com"`, `location: "Prague, Czech Republic"`
+  - `domain: "annamaslenko.com"`, `siteUrl: "https://annamaslenko.com"`, `email: "anna@annamaslenko.com"`, `location: "Prague, Czech Republic"`
   - `availability: "Open to full-time roles and long-term freelance, remote or on site."`
   - `links: { linkedin: "https://www.linkedin.com/in/anna-maslenko/", artstation: "https://www.artstation.com/anna_mas" }`
   - `people: { "Karim Yasser": "https://www.artstation.com/karimyasser1" }`
