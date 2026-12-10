@@ -25,7 +25,7 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   const { root, siteDir, docs } = await fixture();
   const report = await build({ sourceRoot: root, siteDir, log: () => {} });
   assert.equal(report.projects, 2);
-  for (const rel of ['index.html', 'projects/index.html', 'resume/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/fonts/inter/index.css', 'assets/fonts/archivo/index.css', 'assets/fonts/ibm-plex-mono/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid.mp4', 'media/alpha-one/og.jpg']) {
+  for (const rel of ['index.html', 'projects/index.html', 'resume/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/js/project.js','assets/fonts/inter/index.css', 'assets/fonts/archivo/index.css', 'assets/fonts/ibm-plex-mono/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid.mp4', 'media/alpha-one/og.jpg']) {
     assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
   }
   assert.equal(await exists(join(docs, 'about', 'index.html')), false, 'About became Resume');

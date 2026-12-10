@@ -78,7 +78,7 @@ _WEBSITE/
 
 - One screen: the header, then the current project's clip filling the screen edge to edge, then its title in wide Archivo with the categories in IBM Plex Mono under it. Nothing is laid over the render: no scrim, gradient or panel.
 - Each clip plays 8 seconds (a still 6), then fades over 0.9 s into the next project's. Newest project first; after the last it starts again.
-- Numbered buttons 01 to 07 at the right jump to a project; the current number fills a thin amber line while its clip plays. A Pause button stops it. Below the screen, "All projects →" goes to the Projects page.
+- Numbered buttons 01 to 07 at the right jump to a project; the current number fills a thin amber line while its clip plays. A Pause button stops it, and "All projects →" right after it goes to the Projects page. On phones and portrait tablets there is no room beside the numbers, so the link takes its own line under them.
 - The clips are made by the build: a 9 second part of one video per project, silent, cut to 16:9, in 1080p and 720p (phones get the 720p one), with the first frame as the poster. Which video and which part is set in builder/site.json under "reel"; a project with no setting plays the start of its first finished video, and a project with no video (Dark Ruins) shows its thumbnail.
 - Slay has black bars baked into its video around a 2.39:1 picture; the page zooms that clip just enough to hide them.
 - On phones and portrait tablets the clip shows its whole 16:9 frame with the title, numbers and Pause under it.
@@ -95,9 +95,12 @@ _WEBSITE/
 
 ### Project page
 
-- Top: the first video or image, large.
-- Then the title in wide Archivo and the categories, the short description (the first paragraph of her Description), the technical breakdown (the rest of it, as she wrote it), and the software as one IBM Plex Mono line ("Unreal Engine · DaVinci Resolve").
-- Then the remaining videos and images, then links to the previous and next project and back to all work.
+- On wide screens (over 1024 px) the videos and images run in one unbroken column, 8 px apart, with the text in a column beside them on the right (Anna, 2026-12-10). The page is up to 1920 px wide, wider than the other pages, so the visuals stay about as large as before on big screens.
+- The text: the title in wide Archivo and the categories, the short description (the first paragraph of her Description), the technical breakdown (the rest of it, as she wrote it), and the software as amber tags, one per program, like the kinds of work on the Resume (Anna, 2026-12-10).
+- The text stays in view while the visuals scroll when it fits on the screen; a longer text scrolls with the page so none of it is cut off.
+- Portrait videos are centred in the column and kept within the screen height.
+- On phones and tablets: the first visual, then the text, then the rest of the visuals.
+- At the end, links to the previous and next project and back to all work.
 - The first video autoplays muted and loops, with controls so viewers can turn sound on. Other videos play on click.
 - Stills open full size in a viewer (arrow keys, Esc to close), without animation.
 
@@ -196,3 +199,4 @@ Calls Claude made for the sodium light type and palette (2026-12-09):
 21. Resume: each job lists its kinds of work as tags under the company and dates (Anna's list, 2026-12-09), kept in builder/site.json. They are small tags in IBM Plex Mono, amber on a faint amber fill at Anna's request; filled with no outline, so they do not look like the outlined filter buttons. Her wording kept, with spelling and capitals evened out: "VR/AR Experiences for Businesses", "360 Videos".
 22. Resume software shows as logos in the text colour, the name on hover and for screen readers (Anna, 2026-12-09). The SVGs live in builder/logos/, named after the program; a program without a file shows its name. Four come from Simple Icons (CC0): Unreal Engine, Blender, Unity, DaVinci Resolve. The other ten are the makers’ own icons from adobe.com, autodesk.com (3ds Max, Maya, MotionBuilder, so the three Autodesk tiles match), maxon.net and marvelousdesigner.com, redrawn in one colour with the letters cut out (Anna OK’d the download, 2026-12-09). The Autodesk tiles keep their fold as two greys. All 14 fit one row at desktop width (gap 26px).
 23. Home and Projects swapped roles (Anna, 2026-12-09, after the mockup at /mockup/): the home page plays one project at a time, full screen; the grid moved to Projects with bold hashtag pill filters. The big name header went with the old home page; every page now has the same header. The mockup's clip choices carried over, BandBox from 44.6 s (its wide stage shot survives the 16:9 cut).
+24. Small changes (Anna, 2026-12-10): "All projects" moved next to the home page numbers; the project page puts the text beside one column of visuals, with software as amber tags; Resume skills became Real-time Lighting, Real-time Rendering, Physically Based Lighting, Art Direction and Sequencer in place of the cinematic and software entries (Unreal Engine, Unity, Blender stay under Software); Substance 3D Designer, Maya, MotionBuilder and Marvelous Designer left the Software list (their logo files stay in builder/logos/ in case they come back). This replaces the grey software line on project pages from call 18.

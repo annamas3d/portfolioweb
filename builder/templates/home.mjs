@@ -34,9 +34,9 @@ ${layers}
 <div class="stage-controls">
 <div class="stage-index" role="group" aria-label="Projects">${numbers}</div>
 <button type="button" class="stage-pause" aria-pressed="false">Pause</button>
+<a class="all-link" href="/projects/">All projects</a>
 </div>
 </div>
-</section>
-<div class="stage-end"><a class="all-link" href="/projects/">All projects</a></div>`;
+</section>`;
   return layout({ site, bio, title: 'Home', path: '/', ogImage, active: 'home', body, scripts: ['/assets/js/stage.js'], bodyClass: 'stage-home' });
 }

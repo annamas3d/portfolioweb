@@ -1,4 +1,4 @@
-// One project: the first video or image large, then the text, then the rest of the media.
+// One project: the visuals in one column with the text beside them.
 import { escapeHtml as e } from '../lib/text.mjs';
 import { layout, picture } from './layout.mjs';
 import { categoryLabels } from './projects.mjs';
@@ -24,7 +24,7 @@ export function projectPage({ site, bio, project: p, assets, prev, next, ogImage
       inner = videoBlock(a.video, videoCount++ === 0);
     } else {
       imageCount += 1;
-      const pic = picture(a.set, { alt: `${p.title}, image ${imageCount}`, sizes: '(max-width: 1440px) 100vw, 1440px', loading: i === 0 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : undefined });
+      const pic = picture(a.set, { alt: `${p.title}, image ${imageCount}`, sizes: '(max-width: 1024px) 100vw, (max-width: 1920px) calc(76vw - 120px), 1380px', loading: i === 0 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : undefined });
       inner = `<a class="zoom" href="${a.set.full}" data-width="${a.set.width}" data-height="${a.set.height}">${pic}</a>`;
     }
     const caption = a.caption ? `<figcaption>${e(a.caption)}</figcaption>` : '';
@@ -41,19 +41,22 @@ export function projectPage({ site, bio, project: p, assets, prev, next, ogImage
     '<a class="all" href="/projects/">All work</a>',
     next ? `<a class="next" href="/projects/${next.slug}/"><span>Next</span>${e(next.title)}</a>` : '<span class="nav-spacer"></span>',
   ].join('');
+  // On wide screens the visuals run in one column with the text beside them (site.css);
+  // on phones and tablets the text comes after the first visual.
   const body = `<article class="project">
+<div class="project-body">
 <div class="hero">
 ${hero}
 </div>
-<header class="project-head">
+<header class="project-info">
 <h1>${e(p.title)}</h1>
 <p class="cats">${e(categoryLabels(site, p.categories))}</p>
 ${lead ? `<p class="lead">${lead}</p>` : ''}
 ${breakdown ? `<div class="breakdown">${breakdown}</div>` : ''}
 ${software}
 </header>
-${rest.length ? `<div class="media">\n${rest.join('\n')}\n</div>` : ''}
+${rest.length ? `<div class="media">\n${rest.join('\n')}\n</div>\n` : ''}</div>
 <nav class="project-nav" aria-label="More projects">${navLinks}</nav>
 </article>`;
-  return layout({ site, bio, title: p.title, description: p.summary, path: `/projects/${p.slug}/`, ogImage, active: 'projects', body, scripts: ['/assets/js/lightbox.js'], bodyClass: 'project-page' });
+  return layout({ site, bio, title: p.title, description: p.summary, path: `/projects/${p.slug}/`, ogImage, active: 'projects', body, scripts: ['/assets/js/lightbox.js', '/assets/js/project.js'], bodyClass: 'project-page' });
 }

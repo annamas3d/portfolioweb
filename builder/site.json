@@ -42,8 +42,8 @@
       "tags": ["VR/AR Experiences for Businesses", "Interactive Installations", "360 Videos", "AR Filters", "Web Configurators"]
     }
   ],
-  "skills": ["Cinematic Lighting", "Cinematic Rendering", "Unreal Engine", "Unity", "3D Modeling", "Environment Design", "Texturing", "Blender", "VR", "AR", "MetaHuman"],
-  "software": ["Unreal Engine", "Blender", "Unity", "DaVinci Resolve", "Substance 3D Painter", "Substance 3D Designer", "ZBrush", "3ds Max", "Maya", "MotionBuilder", "Marvelous Designer", "Photoshop", "After Effects", "Premiere"],
+  "skills": ["Real-time Lighting", "Real-time Rendering", "Physically Based Lighting", "Art Direction", "Sequencer", "3D Modeling", "Environment Design", "Texturing", "VR", "AR", "MetaHuman"],
+  "software": ["Unreal Engine", "Blender", "Unity", "DaVinci Resolve", "Substance 3D Painter", "ZBrush", "3ds Max", "Photoshop", "After Effects", "Premiere"],
   "images": { "thumbWidths": [640, 1280, 1920], "stillWidths": [1280, 1920, 2560], "avifQuality": 70, "jpegQuality": 90 },
   "video": { "maxHeight": 1440, "crf": 16, "preset": "slow", "audioBitrate": "192k", "posterAt": 1 },
   "reel": {

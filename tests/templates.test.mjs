@@ -54,6 +54,14 @@ test('home: numbered buttons jump to a project, Pause stops, a link to all proje
   assert.match(html, /<a class="all-link" href="\/projects\/">All projects<\/a>/);
 });
 
+test('home: All projects sits right after Pause, next to the numbers (Anna, 2026-12-10)', () => {
+  const html = homePage({ site, bio, tiles: [reelTile(8), reelTile(7)], ogImage: og });
+  const controls = html.match(/<div class="stage-controls">[\s\S]*?<\/div>\n<\/div>/);
+  assert.ok(controls, 'controls block');
+  assert.match(controls[0], /Pause<\/button>\n<a class="all-link" href="\/projects\/">All projects<\/a>/);
+  assert.doesNotMatch(html, /stage-end/, 'no separate link under the screen');
+});
+
 test('home: a clip with black bars baked in carries the shape of its picture', () => {
   const html = homePage({ site, bio, tiles: [reelTile(1, videoClip('p-1', { content: 2.39 }))], ogImage: og });
   assert.match(html, /data-src-small="\/media\/p-1\/home-720\.mp4" data-content="2\.39"><\/video>/);
@@ -102,7 +110,7 @@ test('projects page: the first six tiles load at once, the rest lazily', () => {
   imgs.slice(6).forEach((t) => assert.match(t, /loading="lazy"/));
 });
 
-test('project: the first media comes first, then title, categories, short description, breakdown, tags, the rest, nav', () => {
+test('project: the first media comes first, then title, categories, short description, breakdown, software, the rest, nav', () => {
   const assets = [
     { kind: 'video', video: video('01-video-fin'), caption: null },
     { kind: 'video', video: video('02-beforeafter'), caption: 'Before / After' },
@@ -111,7 +119,7 @@ test('project: the first media comes first, then title, categories, short descri
   const p = project(6, { descriptionHtml: '<p>Short.</p>\n<p>Longer breakdown.</p>\n<ol><li>Step</li></ol>' });
   const html = projectPage({ site, bio, project: p, assets, prev: null, next: project(5), ogImage: og });
   const at = (s) => { const i = html.indexOf(s); assert.ok(i >= 0, `missing ${s}`); return i; };
-  const order = [at('01-video-fin.mp4'), at('<h1>Project 6</h1>'), at('<p class="cats">Cinematics · Lighting</p>'), at('<p class="lead">Short.</p>'),
+  const order = [at('01-video-fin.mp4'), at('<header class="project-info">'), at('<h1>Project 6</h1>'), at('<p class="cats">Cinematics · Lighting</p>'), at('<p class="lead">Short.</p>'),
     at('<div class="breakdown"><p>Longer breakdown.</p>'), at('<ul class="software">'), at('02-beforeafter.mp4'), at('03-still-full.jpg'), at('class="project-nav"')];
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   const videos = html.match(/<video [^>]*>/g);
@@ -123,6 +131,24 @@ test('project: the first media comes first, then title, categories, short descri
   assert.match(html, /<a class="zoom" href="\/media\/p\/03-still-full\.jpg"/);
   assert.match(html, /<ul class="software"><li>Unreal Engine<\/li><li>DaVinci Resolve<\/li><\/ul>/);
   assert.match(html, /<script src="\/assets\/js\/lightbox\.js" defer><\/script>/);
+});
+
+test('project: the text sits beside one continuous column of visuals (Anna, 2026-12-10)', () => {
+  const assets = [
+    { kind: 'video', video: video('01-video-fin'), caption: null },
+    { kind: 'image', set: set('p', '02-still', 3840, 2160), caption: null },
+    { kind: 'image', set: set('p', '03-still', 3840, 2160), caption: null },
+  ];
+  const html = projectPage({ site, bio, project: project(6), assets, prev: null, next: project(5), ogImage: og });
+  const body = html.match(/<div class="project-body">\n<div class="hero">\n<figure[\s\S]*?<\/figure>\n<\/div>\n<header class="project-info">[\s\S]*?<\/header>\n<div class="media">\n([\s\S]*?)\n<\/div>\n<\/div>\n<nav class="project-nav"/);
+  assert.ok(body, 'hero, then the text, then the rest of the visuals, all in project-body; the nav after it');
+  assert.equal(body[1].match(/<figure /g).length, 2, 'the rest of the visuals in one column');
+  assert.match(html, /<script src="\/assets\/js\/project\.js" defer><\/script>/, 'keeps the text in view while it fits the screen');
+});
+
+test('project: software shows as tags, one per program, at the end of the text', () => {
+  const html = projectPage({ site, bio, project: project(6), assets: [{ kind: 'image', set: set('p', 'x', 100, 100), caption: null }], prev: null, next: null, ogImage: og });
+  assert.match(html, /<ul class="software"><li>Unreal Engine<\/li><li>DaVinci Resolve<\/li><\/ul>\n<\/header>/);
 });
 
 test('project: a description that is one paragraph has no breakdown block', () => {
@@ -178,8 +204,13 @@ test('resume: summary, then skills, software and experience', () => {
   assert.deepEqual([...order].sort((a, b) => a - b), order);
   assert.match(html, /Punctum Images/);
   assert.match(html, /YORD/);
-  assert.match(html, /<li>Cinematic Lighting<\/li>/);
-  assert.match(html, /<li class="logo-name">Marvelous Designer<\/li>/);
+  assert.match(html, /<li>Real-time Lighting<\/li>/);
+});
+
+test('resume: skills and software as Anna set them on 2026-12-10', () => {
+  for (const s of ['Real-time Lighting', 'Real-time Rendering', 'Art Direction', 'Sequencer', 'Physically Based Lighting']) assert.ok(site.skills.includes(s), `skill ${s}`);
+  for (const s of ['Cinematic Lighting', 'Cinematic Rendering', 'Unreal Engine', 'Unity', 'Blender']) assert.ok(!site.skills.includes(s), `no skill ${s}`);
+  assert.deepEqual(site.software, ['Unreal Engine', 'Blender', 'Unity', 'DaVinci Resolve', 'Substance 3D Painter', 'ZBrush', '3ds Max', 'Photoshop', 'After Effects', 'Premiere']);
 });
 
 test('resume: software shows as logos where there is one, as its name where there is not', () => {
