@@ -25,7 +25,7 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   const { root, siteDir, docs } = await fixture();
   const report = await build({ sourceRoot: root, siteDir, log: () => {} });
   assert.equal(report.projects, 2);
-  for (const rel of ['index.html', 'projects/index.html', 'resume/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/js/project.js','assets/fonts/inter/index.css', 'assets/fonts/archivo/index.css', 'assets/fonts/ibm-plex-mono/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid.mp4', 'media/alpha-one/og.jpg']) {
+  for (const rel of ['index.html', 'projects/index.html', 'resume/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/js/project.js','assets/fonts/inter/index.css', 'assets/fonts/archivo/index.css', 'assets/fonts/ibm-plex-mono/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid-anna-maslenko.mp4', 'media/alpha-one/og-anna-maslenko.jpg']) {
     assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
   }
   assert.equal(await exists(join(docs, 'about', 'index.html')), false, 'About became Resume');
@@ -41,15 +41,21 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   assert.equal((sitemap.match(/<loc>/g) || []).length, 6);
   const home = await readFile(join(docs, 'index.html'), 'utf8');
   assert.ok(home.indexOf('Beta Two') < home.indexOf('Alpha One'), 'newest first');
-  assert.match(home, /data-src="\/media\/beta-two\/home-1080\.mp4" data-src-small="\/media\/beta-two\/home-720\.mp4"/, 'the home page plays a short clip of each video project');
-  assert.match(home, /data-href="\/projects\/alpha-one\/"[^>]*><picture><source type="image\/avif" srcset="\/media\/alpha-one\/01-still-/, 'and the first still of a project without video');
-  for (const rel of ['media/beta-two/home-1080.mp4', 'media/beta-two/home-720.mp4', 'media/beta-two/home-poster.jpg', 'assets/js/stage.js']) {
+  assert.match(home, /data-src="\/media\/beta-two\/home-anna-maslenko-1080\.mp4" data-src-small="\/media\/beta-two\/home-anna-maslenko-720\.mp4"/, 'the home page plays a short clip of each video project');
+  assert.match(home, /data-href="\/projects\/alpha-one\/"[^>]*><picture><source type="image\/avif" srcset="\/media\/alpha-one\/01-still-anna-maslenko-/, 'and the first still of a project without video');
+  for (const rel of ['media/beta-two/home-anna-maslenko-1080.mp4', 'media/beta-two/home-anna-maslenko-720.mp4', 'media/beta-two/home-anna-maslenko-poster.jpg', 'assets/js/stage.js']) {
     assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
   }
+  // Her name in every published picture and video name, so image search ties them to her (2026-12-11).
+  const media = (await readdir(join(docs, 'media'), { recursive: true })).filter((f) => /\.(avif|jpg|mp4)$/.test(f));
+  assert.ok(media.length > 10);
+  for (const f of media) assert.match(f, /-anna-maslenko[-.]/, `${f} has her name`);
+  assert.match(await readFile(join(docs, 'projects', 'alpha-one', 'index.html'), 'utf8'), /alt="Alpha One by Anna Maslenko, image 1"/);
+  assert.match(await readFile(join(docs, 'projects', 'index.html'), 'utf8'), /alt="Alpha One by Anna Maslenko"/);
   assert.match(await readFile(join(docs, 'projects', 'index.html'), 'utf8'), /<a class="tile" href="\/projects\/beta-two\/"/, 'the grid is on Projects');
   assert.match(await readFile(join(docs, 'assets', 'fonts', 'ibm-plex-mono-700', 'index.css'), 'utf8'), /font-weight: 700/, 'bold mono ships');
   assert.match(await readFile(join(docs, 'resume', 'index.html'), 'utf8'), /<li class="logo" title="Unreal Engine"><svg /, 'software logos come from builder/logos');
-  const thumb = await sharp(join(docs, 'media', 'alpha-one', 'thumb-400.jpg')).metadata();
+  const thumb = await sharp(join(docs, 'media', 'alpha-one', 'thumb-anna-maslenko-400.jpg')).metadata();
   assert.deepEqual([thumb.width, thumb.height], [400, 225], 'square thumbnails become 16:9');
   assert.match(await readFile(join(docs, 'assets', 'fonts', 'archivo', 'index.css'), 'utf8'), /font-stretch: 62% 125%/, 'Archivo ships its wide range');
   for (const font of ['inter', 'archivo', 'ibm-plex-mono', 'ibm-plex-mono-700']) {

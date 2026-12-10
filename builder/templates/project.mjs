@@ -24,7 +24,7 @@ export function projectPage({ site, bio, project: p, assets, prev, next, ogImage
       inner = videoBlock(a.video, videoCount++ === 0);
     } else {
       imageCount += 1;
-      const pic = picture(a.set, { alt: `${p.title}, image ${imageCount}`, sizes: '(max-width: 1024px) 100vw, (max-width: 1920px) calc(76vw - 120px), 1380px', loading: i === 0 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : undefined });
+      const pic = picture(a.set, { alt: `${p.title} by ${bio.name}, image ${imageCount}`, sizes: '(max-width: 1024px) 100vw, (max-width: 1920px) calc(76vw - 120px), 1380px', loading: i === 0 ? 'eager' : 'lazy', fetchpriority: i === 0 ? 'high' : undefined });
       inner = `<a class="zoom" href="${a.set.full}" data-width="${a.set.width}" data-height="${a.set.height}">${pic}</a>`;
     }
     const caption = a.caption ? `<figcaption>${e(a.caption)}</figcaption>` : '';

@@ -65,16 +65,18 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
     ctx.outputs.add(rel);
   };
 
-  // Media, one project at a time.
+  // Media, one project at a time. Every published picture and video carries her name
+  // ("01-still-anna-maslenko-1920.avif"), so image search ties them to her (2026-12-11).
+  const named = (base) => `${base}-${fileBase(bio.name)}`;
   const built = [];
   for (const p of projects) {
     log(`${p.title}`);
     const relDir = `media/${p.slug}`;
-    const thumb = await makeImageSet(ctx, { src: p.thumbnail, relDir, base: 'thumb', widths: site.images.thumbWidths, full: false, wide: true });
-    const og = await makeOgImage(ctx, { src: p.thumbnail, relDir });
+    const thumb = await makeImageSet(ctx, { src: p.thumbnail, relDir, base: named('thumb'), widths: site.images.thumbWidths, full: false, wide: true });
+    const og = await makeOgImage(ctx, { src: p.thumbnail, relDir, base: named('og') });
     const assets = [];
     for (const m of p.media) {
-      const base = fileBase(basename(m.src));
+      const base = named(fileBase(basename(m.src)));
       if (m.kind === 'video') {
         log(`  video ${basename(m.src)}`);
         assets.push({ kind: 'video', video: await encodeVideo(ctx, { src: m.src, relDir, base }), caption: m.caption });
@@ -90,7 +92,7 @@ export async function build({ sourceRoot = '..', siteDir = '.', log = console.lo
       clip = { kind: 'image', set: assets[p.media.findIndex((m) => m.src === choice.src)].set };
     } else if (choice.kind === 'video') {
       log(`  home clip from ${basename(choice.src)}`);
-      clip = { kind: 'video', content: choice.content, ...await encodeClip(ctx, { src: choice.src, relDir, start: choice.start, seconds: choice.seconds }) };
+      clip = { kind: 'video', content: choice.content, ...await encodeClip(ctx, { src: choice.src, relDir, start: choice.start, seconds: choice.seconds, base: named('home') }) };
     }
     built.push({ project: p, thumb, og, assets, clip });
   }

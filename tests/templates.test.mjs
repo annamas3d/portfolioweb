@@ -142,7 +142,7 @@ test('projects page: the 16:9 grid of every project, newest first, title and cat
   assert.deepEqual(html.match(/<a class="tile" href="\/projects\/(p-\d)\/"/g).map((r) => r.match(/p-\d/)[0]), ['p-8', 'p-7']);
   assert.match(html, /<a class="tile" href="\/projects\/p-8\/" data-categories="cinematics lighting">/);
   assert.match(html, /<source type="image\/avif" srcset="\/media\/p-8\/thumb-640\.avif 640w, \/media\/p-8\/thumb-1280\.avif 1280w"/);
-  assert.match(html, /<img [^>]*width="1500" height="844"[^>]*alt="Project 8"/);
+  assert.match(html, /<img [^>]*width="1500" height="844"[^>]*alt="Project 8 by Anna Maslenko"/);
   assert.match(html, /<\/picture><span class="tile-title">Project 8<\/span><span class="tile-cats">Cinematics · Lighting<\/span><\/a>/);
 });
 
@@ -173,6 +173,7 @@ test('project: the first media comes first, then title, categories, short descri
   videos.forEach((v) => { assert.match(v, /controls/); assert.match(v, /poster="/); assert.match(v, /width="2560" height="1440"/); });
   assert.match(html, /<figcaption>Before \/ After<\/figcaption>/);
   assert.match(html, /<a class="zoom" href="\/media\/p\/03-still-full\.jpg"/);
+  assert.match(html, /alt="Project 6 by Anna Maslenko, image 1"/, 'her name in the picture description, for image search');
   assert.match(html, /<ul class="software"><li>Unreal Engine<\/li><li>DaVinci Resolve<\/li><\/ul>/);
   assert.match(html, /<script src="\/assets\/js\/lightbox\.js" defer><\/script>/);
 });

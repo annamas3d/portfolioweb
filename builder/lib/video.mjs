@@ -52,11 +52,11 @@ export function clipArgs(src, out, { start, seconds, height, crf, preset }) {
   ];
 }
 
-export async function encodeClip(ctx, { src, relDir, start, seconds }) {
+export async function encodeClip(ctx, { src, relDir, start, seconds, base = 'home' }) {
   const r = ctx.site.reel;
   const key = await sourceKey(src, { clip: { start, seconds, heights: r.heights, crf: r.crf, preset: r.preset } });
-  const files = r.heights.map((height) => ({ height, rel: `${relDir}/home-${height}.mp4` }));
-  const posterRel = `${relDir}/home-poster.jpg`;
+  const files = r.heights.map((height) => ({ height, rel: `${relDir}/${base}-${height}.mp4` }));
+  const posterRel = `${relDir}/${base}-poster.jpg`;
   const poster = ctx.abs(posterRel);
 
   if (files.some((f) => !ctx.isFresh(f.rel, key)) || !ctx.isFresh(posterRel, key)) {

@@ -16,7 +16,7 @@ export function projectsPage({ site, bio, tiles, ogImage }) {
   const sizes = '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 460px';
   const grid = tiles.map(({ project: p, thumb }, i) =>
     `<a class="tile" href="/projects/${p.slug}/" data-categories="${p.categories.join(' ')}">`
-    + picture(thumb, { alt: p.title, sizes, loading: i < 6 ? 'eager' : 'lazy', fetchpriority: i < 3 ? 'high' : undefined })
+    + picture(thumb, { alt: `${p.title} by ${bio.name}`, sizes, loading: i < 6 ? 'eager' : 'lazy', fetchpriority: i < 3 ? 'high' : undefined })
     + `<span class="tile-title">${e(p.title)}</span><span class="tile-cats">${e(categoryLabels(site, p.categories))}</span></a>`).join('\n');
   const body = `<div class="page-head"><h1>Projects</h1></div>
 <nav class="filter" aria-label="Filter projects">${filter}</nav>

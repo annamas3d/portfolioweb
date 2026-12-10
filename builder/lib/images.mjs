@@ -66,8 +66,8 @@ export async function makeImageSet(ctx, { src, relDir, base, widths, full, wide 
 }
 
 /** 1200x630 share image from the same logo-free 16:9 window. */
-export async function makeOgImage(ctx, { src, relDir }) {
-  const rel = `${relDir}/og.jpg`;
+export async function makeOgImage(ctx, { src, relDir, base = 'og' }) {
+  const rel = `${relDir}/${base}.jpg`;
   const key = await sourceKey(src, { og: [1200, 630], v: 2 });
   const { width, height } = await sharp(src).metadata();
   const crop = wideCrop(width, height);
