@@ -19,7 +19,7 @@ Inside it:
   - `##Title` the project name, for example `Relight: Night Market`.
   - `##Description` the text for the project page. The first paragraph is the short description shown big at the top; the rest is the technical breakdown. Lines starting with `-` become a bullet list and lines starting with `1.` become a numbered list. `My part:` is shown in bold. Word links stay links.
   - `##Software` comma separated, for example `Unreal Engine, DaVinci Resolve`.
-  - `##Categories` one or more of `Cinematics`, `Lighting`, `Environment Art`, comma separated.
+  - `##Categories` one or more of `Cinematics`, `Lighting`, `Environment Art`, `Art Direction`, `Motion Design`, comma separated. Each one is a filter on the Projects page; a new one has to be added to `builder/site.json` first (ask Claude).
 - **Content** folder with the images and videos:
   - One file with `Thumbnail` in its name is the tile on the Projects page. It's cropped to 16:9. Square thumbnails keep their upper part and lose the bottom third, where the Unreal logo sits on the current ones.
   - Everything else shows on the project page in file name order, so number them: `01_FinVid.mp4`, `02_BeforeAfter.mp4`, `03_Still.png`.

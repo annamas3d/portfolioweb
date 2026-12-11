@@ -127,9 +127,11 @@ test('home: no availability line (Anna removed it; it stays on Contact)', () => 
 test('projects page: hashtag filters in the agreed order', () => {
   const html = projectsPage({ site, bio, tiles: [tile(8)], ogImage: og });
   const nav = html.match(/<nav class="filter" aria-label="Filter projects">[\s\S]*?<\/nav>/)[0];
-  assert.deepEqual(nav.match(/>([^<]+)<\/a>/g).map((s) => s.slice(1, -4)), ['All', '#Cinematics', '#Lighting', '#EnvironmentArt']);
+  assert.deepEqual(nav.match(/>([^<]+)<\/a>/g).map((s) => s.slice(1, -4)), ['All', '#Cinematics', '#Lighting', '#EnvironmentArt', '#ArtDirection', '#MotionDesign']);
   assert.match(nav, /<a href="#all" aria-current="true">All<\/a>/);
   assert.match(nav, /<a href="#environment-art">#EnvironmentArt<\/a>/);
+  assert.match(nav, /<a href="#art-direction">#ArtDirection<\/a>/, 'BandBox is art direction too (Anna, 2026-12-11)');
+  assert.match(nav, /<a href="#motion-design">#MotionDesign<\/a>/, 'for HD World (Anna, 2026-12-11)');
   assert.match(html, /<script src="\/assets\/js\/filter\.js" defer><\/script>/);
 });
 

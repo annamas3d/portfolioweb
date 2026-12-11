@@ -15,7 +15,9 @@
   "categories": [
     { "id": "cinematics", "label": "Cinematics" },
     { "id": "lighting", "label": "Lighting" },
-    { "id": "environment-art", "label": "Environment Art" }
+    { "id": "environment-art", "label": "Environment Art" },
+    { "id": "art-direction", "label": "Art Direction" },
+    { "id": "motion-design", "label": "Motion Design" }
   ],
   "experience": [
     {
