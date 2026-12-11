@@ -233,19 +233,26 @@ test('layout: menu, titles, canonical, fonts self-hosted, footer with copyright,
     assert.match(p, /<meta name="theme-color" content="#0f0f10">/);
     assert.match(p, /<html lang="en">/);
     const footer = p.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
-    assert.ok(decode(footer).includes(`href="mailto:${site.email}">${site.email}</a>`), 'footer shows the email');
+    // Contacts as icons, with the email address nowhere in the page (Anna, 2026-12-11).
+    assert.match(footer, /<a class="has-tip" href="\/contact\/" data-mail="moc\.oknelsamanna@anna" aria-label="Email"><svg aria-hidden="true"[^>]*>[\s\S]*?<\/svg><span class="tip">Email<\/span><\/a>/, 'email icon');
+    assert.equal(decode(p).includes(site.email), false, 'no email address, not even entity-encoded');
+    assert.doesNotMatch(decode(p), /mailto:/);
+    assert.match(p, /<script src="\/assets\/js\/mail\.js" defer><\/script>/, 'mail.js puts the address together on a click');
     assert.match(footer, new RegExp(`<p class="copyright">© ${new Date().getFullYear()} Anna Maslenko</p>`), 'copyright line with this year');
-    assert.ok(footer.includes(`<a href="${site.links.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`), 'LinkedIn link');
-    assert.ok(footer.includes(`<a href="${site.links.artstation}" target="_blank" rel="noopener">ArtStation</a>`), 'ArtStation link');
-    assert.equal(footer.includes(site.email), false, 'email is entity-encoded');
+    const anchors = footer.match(/<a [\s\S]*?<\/a>/g);
+    for (const [name, url] of [['LinkedIn', site.links.linkedin], ['ArtStation', site.links.artstation]]) {
+      const a = anchors.find((x) => x.endsWith(`<span class="tip">${name}</span></a>`));
+      assert.ok(a, `${name} icon`);
+      assert.ok(a.startsWith(`<a class="has-tip" href="${url}" target="_blank" rel="noopener" aria-label="${name}"><svg aria-hidden="true"`), `${name} link, named for screen readers`);
+    }
     assert.doesNotMatch(p, /[–—]/, 'no en or em dashes in the site wording');
   }
 });
 
-test('contact: the email is anna@annamaslenko.com, on the Contact page and in the footer (Anna, 2026-12-10)', () => {
+test('contact: the email is anna@annamaslenko.com, behind the icon on the Contact page and in the footer (Anna, 2026-12-10)', () => {
   assert.equal(site.email, 'anna@annamaslenko.com');
   const contact = decode(contactPage({ site, bio, ogImage: og }));
-  assert.equal((contact.match(/<a href="mailto:anna@annamaslenko\.com">anna@annamaslenko\.com<\/a>/g) || []).length, 2, 'contact list and footer');
+  assert.equal((contact.match(/data-mail="moc\.oknelsamanna@anna"/g) || []).length, 2, 'contact icons and footer');
   assert.doesNotMatch(contact, /maslenko3d|gmail/);
 });
 
@@ -272,11 +279,11 @@ test('resume: Punctum Images ended in November 2026, so no job says Present (Ann
 });
 
 test('resume: software shows as logos where there is one, as its name where there is not', () => {
-  const svg = '<svg role="img" aria-label="Blender" fill="currentColor" viewBox="0 0 24 24"><title>Blender</title><path d="M1 1"/></svg>';
+  const svg = '<svg aria-hidden="true" focusable="false" fill="currentColor" viewBox="0 0 24 24"><path d="M1 1"/></svg>';
   const html = resumePage({ site: { ...site, software: ['Blender', 'ZBrush'] }, bio, ogImage: og, logos: { Blender: svg } });
   const list = html.match(/<section><h2>Software<\/h2><ul class="software-logos">([\s\S]*?)<\/ul><\/section>/);
   assert.ok(list, 'software list');
-  assert.equal(list[1], `<li class="logo" title="Blender">${svg}</li><li class="logo-name">ZBrush</li>`);
+  assert.equal(list[1], `<li class="logo has-tip">${svg}<span class="tip">Blender</span></li><li class="logo-name">ZBrush</li>`, 'the name shows over the logo on hover (Anna, 2026-12-11)');
   const noLogos = resumePage({ site: { ...site, software: ['Blender'] }, bio, ogImage: og });
   assert.match(noLogos, /<li class="logo-name">Blender<\/li>/, 'works without any logos');
 });
@@ -293,10 +300,13 @@ test('resume: each job shows its kinds of work as tags under the company', () =>
   assert.doesNotMatch(untagged, /job-tags/, 'a job without tags gets no empty list');
 });
 
-test('contact: the email is a mailto link but not plain text in the page', () => {
+test('contact: icons instead of written-out contacts, so the page holds no address to copy (Anna, 2026-12-11)', () => {
   const html = contactPage({ site, bio, ogImage: og });
-  assert.equal(html.includes(site.email), false);
-  assert.ok(decode(html).includes(`href="mailto:${site.email}"`));
+  const icons = html.match(/<ul class="contact-icons">([\s\S]*?)<\/ul>/);
+  assert.ok(icons, 'a row of icons');
+  assert.deepEqual([...icons[1].matchAll(/<span class="tip">([^<]+)<\/span>/g)].map((m) => m[1]), ['Email', 'LinkedIn', 'ArtStation']);
+  assert.doesNotMatch(html, /contact-list|linkedin\.com\/in\/anna-maslenko<|artstation\.com\/anna_mas</, 'no profile address written out');
+  assert.equal(decode(html).includes(site.email), false);
   assert.match(html, new RegExp(site.links.linkedin.replace(/[.?/]/g, '\\$&')));
   assert.match(html, /Open to full-time roles/);
 });

@@ -25,7 +25,7 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   const { root, siteDir, docs } = await fixture();
   const report = await build({ sourceRoot: root, siteDir, log: () => {} });
   assert.equal(report.projects, 2);
-  for (const rel of ['index.html', 'projects/index.html', 'resume/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/js/project.js','assets/fonts/inter/index.css', 'assets/fonts/archivo/index.css', 'assets/fonts/ibm-plex-mono/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid-anna-maslenko.mp4', 'media/alpha-one/og-anna-maslenko.jpg']) {
+  for (const rel of ['index.html', 'projects/index.html', 'resume/index.html', 'contact/index.html', 'projects/alpha-one/index.html', 'projects/beta-two/index.html', '404.html', '.nojekyll', 'robots.txt', 'assets/css/site.css', 'assets/js/filter.js', 'assets/js/lightbox.js', 'assets/js/project.js', 'assets/js/mail.js','assets/fonts/inter/index.css', 'assets/fonts/archivo/index.css', 'assets/fonts/ibm-plex-mono/index.css', 'assets/favicon-32.png', 'assets/apple-touch-icon.png', 'media/beta-two/01-finvid-anna-maslenko.mp4', 'media/alpha-one/og-anna-maslenko.jpg']) {
     assert.ok(await exists(join(docs, ...rel.split('/'))), `missing ${rel}`);
   }
   assert.equal(await exists(join(docs, 'about', 'index.html')), false, 'About became Resume');
@@ -34,7 +34,8 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   for (const rel of pages) {
     const html = (await readFile(join(docs, rel), 'utf8')).replace(/&#(\d+);/g, (m, n) => String.fromCharCode(+n));
     assert.doesNotMatch(html, /maslenko3d|gmail/, `${rel} still has the old email`);
-    assert.match(html, /href="mailto:anna@annamaslenko\.com">anna@annamaslenko\.com</, `${rel} footer email`);
+    assert.doesNotMatch(html, /anna@annamaslenko\.com|mailto:/, `${rel} has no email address in it`);
+    assert.match(html, /data-mail="moc\.oknelsamanna@anna"/, `${rel} footer email icon`);
   }
   assert.equal((await readFile(join(docs, 'CNAME'), 'utf8')).trim(), 'annamaslenko.com');
   const sitemap = await readFile(join(docs, 'sitemap.xml'), 'utf8');
@@ -54,7 +55,7 @@ test('build writes every page, the publishing files and a sitemap; then prunes a
   assert.match(await readFile(join(docs, 'projects', 'index.html'), 'utf8'), /alt="Alpha One by Anna Maslenko"/);
   assert.match(await readFile(join(docs, 'projects', 'index.html'), 'utf8'), /<a class="tile" href="\/projects\/beta-two\/"/, 'the grid is on Projects');
   assert.match(await readFile(join(docs, 'assets', 'fonts', 'ibm-plex-mono-700', 'index.css'), 'utf8'), /font-weight: 700/, 'bold mono ships');
-  assert.match(await readFile(join(docs, 'resume', 'index.html'), 'utf8'), /<li class="logo" title="Unreal Engine"><svg /, 'software logos come from builder/logos');
+  assert.match(await readFile(join(docs, 'resume', 'index.html'), 'utf8'), /<li class="logo has-tip"><svg aria-hidden="true"[^]*?<\/svg><span class="tip">Unreal Engine<\/span><\/li>/, 'software logos come from builder/logos');
   const thumb = await sharp(join(docs, 'media', 'alpha-one', 'thumb-anna-maslenko-400.jpg')).metadata();
   assert.deepEqual([thumb.width, thumb.height], [400, 225], 'square thumbnails become 16:9');
   assert.match(await readFile(join(docs, 'assets', 'fonts', 'archivo', 'index.css'), 'utf8'), /font-stretch: 62% 125%/, 'Archivo ships its wide range');

@@ -4,9 +4,10 @@ import { layout } from './layout.mjs';
 
 const tags = (list) => `<ul class="tags">${list.map((s) => `<li>${e(s)}</li>`).join('')}</ul>`;
 
-// Software as logos (builder/logos/), or as its name where there is no logo yet.
+// Software as logos (builder/logos/) with the name over each on hover (Anna, 2026-12-11),
+// or as its name where there is no logo yet.
 const software = (list, logos) => `<ul class="software-logos">${list.map((s) => (logos[s]
-  ? `<li class="logo" title="${e(s)}">${logos[s]}</li>`
+  ? `<li class="logo has-tip">${logos[s]}<span class="tip">${e(s)}</span></li>`
   : `<li class="logo-name">${e(s)}</li>`)).join('')}</ul>`;
 
 export function resumePage({ site, bio, ogImage, logos = {} }) {

@@ -1,4 +1,5 @@
 // The frame every page shares: head tags, header with nav, footer.
+import { contactIcons } from './icons.mjs';
 import { escapeHtml as e } from '../lib/text.mjs';
 
 const NAV = [
@@ -15,11 +16,6 @@ export function picture(set, { alt, sizes, loading = 'lazy', fetchpriority } = {
   const prio = fetchpriority ? ` fetchpriority="${fetchpriority}"` : '';
   return `<picture><source type="image/avif" srcset="${srcset(set.avif)}" sizes="${sizes}">`
     + `<img src="${fallback.url}" srcset="${srcset(set.jpg)}" sizes="${sizes}" width="${set.width}" height="${set.height}" alt="${e(alt)}" loading="${loading}" decoding="async"${prio}></picture>`;
-}
-
-/** Every character as a numeric entity: browsers read it, simple scrapers don't. */
-export function encodeEntities(s) {
-  return [...s].map((c) => `&#${c.codePointAt(0)};`).join('');
 }
 
 /** Structured data for search engines, safe inside a script tag. */
@@ -56,7 +52,7 @@ export function layout({ site, bio, title, description, path, ogImage, active, b
 <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono/index.css">
 <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono-700/index.css">
 <link rel="stylesheet" href="/assets/css/site.css">
-${jsonLd ? jsonLdTag(jsonLd) : ''}${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+${jsonLd ? jsonLdTag(jsonLd) : ''}${[...scripts, '/assets/js/mail.js'].map((s) => `<script src="${s}" defer></script>`).join('\n')}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,11 +68,7 @@ ${body}
 </main>
 <footer class="site-footer">
 <p class="copyright">© ${new Date().getFullYear()} ${e(bio.name)}</p>
-<ul class="footer-links">
-<li><a href="${encodeEntities(`mailto:${site.email}`)}">${encodeEntities(site.email)}</a></li>
-<li><a href="${e(site.links.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>
-<li><a href="${e(site.links.artstation)}" target="_blank" rel="noopener">ArtStation</a></li>
-</ul>
+${contactIcons(site, 'footer-links')}
 </footer>
 </body>
 </html>

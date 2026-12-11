@@ -79,7 +79,7 @@ p { text-wrap: pretty; }
 }
 
 /* Metadata in IBM Plex Mono, set like render info: categories, software, dates, captions. */
-.cats, .tile-cats, .stage-cats, .software, .tags, .experience .meta, .media-item figcaption, .contact-list span, .lb-count, .copyright {
+.cats, .tile-cats, .stage-cats, .software, .tags, .experience .meta, .media-item figcaption, .lb-count, .copyright {
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 400;
@@ -227,7 +227,8 @@ p { text-wrap: pretty; }
 .bio p { margin: 0 0 1em; }
 .bio p:first-child { font-size: 20px; line-height: 1.55; }
 .tags { max-width: 80ch; font-size: 14px; color: var(--text); }
-/* Software: logos in the text colour, the name shows on hover; a program without a logo shows its name. */
+/* Software: logos in the text colour with the name over each on hover (.tip below);
+   a program without a logo shows its name. */
 .software-logos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 26px; max-width: 80ch; }
 .software-logos .logo svg { display: block; width: 30px; height: 30px; color: var(--text); }
 .software-logos .logo-name { font-family: var(--mono); font-size: 14px; line-height: 30px; color: var(--text); }
@@ -247,21 +248,60 @@ p { text-wrap: pretty; }
 /* Contact */
 .contact .lead { margin: 0 0 12px; max-width: 32ch; font-size: 24px; line-height: 1.4; }
 .muted { margin: 0; color: var(--muted); }
-.contact-list { list-style: none; margin: 56px 0 0; padding: 0; display: grid; gap: 24px; }
-.contact-list li { display: grid; grid-template-columns: 140px 1fr; align-items: baseline; gap: 16px; }
-.contact-list a { font-size: 18px; color: var(--accent); overflow-wrap: anywhere; }
-.contact-list a:hover, .notfound a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+/* Email, LinkedIn, ArtStation as icons, no addresses written out (Anna, 2026-12-11). The 56px
+   targets overhang the 32px icons, so the row starts in line with the text above. */
+.contact-icons { list-style: none; margin: 44px 0 0 -12px; padding: 0; display: flex; gap: 8px; }
+.contact-icons a { display: grid; place-items: center; width: 56px; height: 56px; color: var(--text); transition: color 0.15s ease; }
+.contact-icons svg { display: block; width: 32px; height: 32px; }
+.contact-icons a:hover, .contact-icons a:focus-visible { color: var(--accent); }
+.notfound a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* A name over an icon on hover or keyboard focus: contact icons and software logos. */
+.has-tip { position: relative; }
+.tip {
+  --x: -50%;
+  position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 5;
+  font-family: var(--mono); font-size: 12px; line-height: 1.3; white-space: nowrap; color: var(--text);
+  background: var(--surface-hover); border-radius: 4px; padding: 5px 9px;
+  opacity: 0; pointer-events: none; transform: translate(var(--x), 4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.contact-icons .tip, .footer-links .tip { bottom: 100%; }
+/* The first logo sits on the text edge: its name starts there instead of hanging past it. */
+.software-logos .has-tip:first-child .tip { --x: 0%; left: 0; }
+/* And the last footer icon sits on the right edge, so its name ends there (no sideways scroll). */
+.footer-links li:last-child .tip { --x: 0%; left: auto; right: 0; }
+.has-tip:focus-visible .tip { opacity: 1; transform: translate(var(--x), 0); }
+@media (hover: hover) {
+  .has-tip:hover .tip { opacity: 1; transform: translate(var(--x), 0); }
+}
+/* Phones and tablets have nothing to hover with, so the names sit under the logos. */
+@media (hover: none) {
+  .software-logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 24px 16px; align-items: start; }
+  .software-logos .logo { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .software-logos .tip { position: static; opacity: 1; transform: none; background: none; padding: 0; white-space: normal; color: var(--muted); font-size: 11px; }
+}
+
+/* "Email copied" after a click on the email icon (mail.js). */
+.mail-note {
+  position: fixed; left: 50%; bottom: 28px; z-index: 50; max-width: calc(100vw - 2 * var(--pad));
+  font-family: var(--mono); font-size: 13px; color: var(--text); background: var(--surface-hover);
+  border-radius: 6px; padding: 10px 16px; overflow-wrap: anywhere;
+  opacity: 0; pointer-events: none; transform: translate(-50%, 8px); transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.mail-note.on { opacity: 1; transform: translate(-50%, 0); }
 .notfound a { color: var(--accent); }
 
-/* Footer: copyright on the left, contact links on the right. */
+/* Footer: copyright on the left, contact icons on the right. */
 .site-footer {
   padding-top: 96px; padding-bottom: 48px;
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px;
 }
 .copyright { margin: 0; }
-.footer-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.site-footer a { font-size: 14px; color: var(--muted); }
-.site-footer a:hover { color: var(--accent); }
+.footer-links { list-style: none; margin: 0 -10px 0 0; padding: 0; display: flex; gap: 4px; }
+.footer-links a { display: grid; place-items: center; width: 40px; height: 40px; color: var(--muted); transition: color 0.15s ease; }
+.footer-links svg { display: block; width: 20px; height: 20px; }
+.footer-links a:hover, .footer-links a:focus-visible { color: var(--accent); }
 
 /* Image viewer */
 .lightbox {
@@ -332,14 +372,12 @@ p { text-wrap: pretty; }
   .project-nav { grid-template-columns: 1fr 1fr; margin-top: 72px; }
   .project-nav .prev, .project-nav .next { font-size: 17px; }
   .project-nav .all { grid-column: 1 / -1; grid-row: 2; justify-self: start; }
-  .contact-list li { grid-template-columns: 1fr; gap: 4px; }
   .site-footer { flex-direction: column-reverse; align-items: flex-start; gap: 16px; padding-top: 72px; }
-  .footer-links { gap: 8px 24px; }
-  .footer-links li:first-child { flex-basis: 100%; }
+  .footer-links { margin: 0 0 0 -10px; }
   .lb-prev, .lb-next { top: auto; bottom: 8px; translate: none; }
   .lb-count { bottom: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .layer, .filter a { transition: none; }
+  .layer, .filter a, .tip, .mail-note, .contact-icons a, .footer-links a { transition: none; }
 }
